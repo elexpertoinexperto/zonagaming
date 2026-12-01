@@ -7,6 +7,10 @@
     "w": 900,
     "s": "/imagenes/audifonos/12/fabricante-480.webp"
   },
+  "/imagenes/audifonos/17/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/audifonos/17/fabricante-480.webp"
+  },
   "/imagenes/audifonos/18/fabricante.webp": {
     "w": 800,
     "s": "/imagenes/audifonos/18/fabricante-480.webp"
@@ -14,6 +18,10 @@
   "/imagenes/audifonos/19/fabricante.webp": {
     "w": 900,
     "s": "/imagenes/audifonos/19/fabricante-480.webp"
+  },
+  "/imagenes/audifonos/20/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/audifonos/20/fabricante-480.webp"
   },
   "/imagenes/audifonos/26/fabricante.webp": {
     "w": 900,
@@ -78,6 +86,14 @@
   "/imagenes/fuentes-de-poder/8/fabricante.webp": {
     "w": 800,
     "s": "/imagenes/fuentes-de-poder/8/fabricante-480.webp"
+  },
+  "/imagenes/gabinetes-gamer/12/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/gabinetes-gamer/12/fabricante-480.webp"
+  },
+  "/imagenes/gabinetes-gamer/13/fabricante.webp": {
+    "w": 600,
+    "s": "/imagenes/gabinetes-gamer/13/fabricante-480.webp"
   },
   "/imagenes/gabinetes-gamer/14/fabricante.webp": {
     "w": 900,
@@ -171,6 +187,10 @@
     "w": 900,
     "s": "/imagenes/monitores/21/fabricante-480.webp"
   },
+  "/imagenes/monitores/26/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/monitores/26/fabricante-480.webp"
+  },
   "/imagenes/monitores/30/fabricante.webp": {
     "w": 900,
     "s": "/imagenes/monitores/30/fabricante-480.webp"
@@ -190,6 +210,14 @@
   "/imagenes/mouse/10/fabricante.webp": {
     "w": 900,
     "s": "/imagenes/mouse/10/fabricante-480.webp"
+  },
+  "/imagenes/mouse/11/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/mouse/11/fabricante-480.webp"
+  },
+  "/imagenes/mouse/18/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/mouse/18/fabricante-480.webp"
   },
   "/imagenes/mouse/19/fabricante.webp": {
     "w": 900,
@@ -219,6 +247,10 @@
     "w": 900,
     "s": "/imagenes/mouse/29/fabricante-480.webp"
   },
+  "/imagenes/mouse/4/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/mouse/4/fabricante-480.webp"
+  },
   "/imagenes/mouse/6/51aFma5a-OL._AC_SX679__transparent.webp": {
     "w": 679,
     "s": "/imagenes/mouse/6/51aFma5a-OL._AC_SX679__transparent-480.webp"
@@ -226,6 +258,14 @@
   "/imagenes/mouse/9/fabricante.webp": {
     "w": 900,
     "s": "/imagenes/mouse/9/fabricante-480.webp"
+  },
+  "/imagenes/procesadores/1/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/procesadores/1/fabricante-480.webp"
+  },
+  "/imagenes/procesadores/10/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/procesadores/10/fabricante-480.webp"
   },
   "/imagenes/procesadores/11/fabricante.webp": {
     "w": 900,
@@ -235,9 +275,29 @@
     "w": 900,
     "s": "/imagenes/procesadores/13/fabricante-480.webp"
   },
+  "/imagenes/procesadores/15/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/procesadores/15/fabricante-480.webp"
+  },
   "/imagenes/procesadores/30/fabricante.webp": {
     "w": 900,
     "s": "/imagenes/procesadores/30/fabricante-480.webp"
+  },
+  "/imagenes/procesadores/4/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/procesadores/4/fabricante-480.webp"
+  },
+  "/imagenes/procesadores/5/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/procesadores/5/fabricante-480.webp"
+  },
+  "/imagenes/procesadores/6/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/procesadores/6/fabricante-480.webp"
+  },
+  "/imagenes/procesadores/7/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/procesadores/7/fabricante-480.webp"
   },
   "/imagenes/procesadores/8/fabricante.webp": {
     "w": 900,
@@ -255,9 +315,33 @@
     "w": 720,
     "s": "/imagenes/refrigeracion-liquida/12/fabricante-480.webp"
   },
+  "/imagenes/refrigeracion-liquida/13/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-liquida/13/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-liquida/14/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-liquida/14/fabricante-480.webp"
+  },
   "/imagenes/refrigeracion-liquida/15/fabricante.webp": {
     "w": 900,
     "s": "/imagenes/refrigeracion-liquida/15/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-liquida/16/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-liquida/16/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-liquida/18/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-liquida/18/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-liquida/19/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-liquida/19/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-liquida/20/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-liquida/20/fabricante-480.webp"
   },
   "/imagenes/refrigeracion-liquida/21/fabricante.webp": {
     "w": 900,
@@ -271,9 +355,21 @@
     "w": 800,
     "s": "/imagenes/refrigeracion-liquida/24/fabricante-480.webp"
   },
+  "/imagenes/refrigeracion-liquida/25/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-liquida/25/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-liquida/26/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-liquida/26/fabricante-480.webp"
+  },
   "/imagenes/refrigeracion-liquida/27/fabricante.webp": {
     "w": 900,
     "s": "/imagenes/refrigeracion-liquida/27/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-liquida/28/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-liquida/28/fabricante-480.webp"
   },
   "/imagenes/refrigeracion-liquida/6/616RP2Y69OL._AC_SX679__transparent.webp": {
     "w": 679,
@@ -282,6 +378,42 @@
   "/imagenes/refrigeracion-liquida/8/fabricante.webp": {
     "w": 900,
     "s": "/imagenes/refrigeracion-liquida/8/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/10/fabricante.webp": {
+    "w": 679,
+    "s": "/imagenes/refrigeracion-normal/10/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/11/fabricante.webp": {
+    "w": 676,
+    "s": "/imagenes/refrigeracion-normal/11/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/12/fabricante.webp": {
+    "w": 779,
+    "s": "/imagenes/refrigeracion-normal/12/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/17/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-normal/17/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/18/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-normal/18/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/19/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-normal/19/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/20/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-normal/20/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/23/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-normal/23/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/24/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/refrigeracion-normal/24/fabricante-480.webp"
   },
   "/imagenes/refrigeracion-normal/26/fabricante.webp": {
     "w": 900,
@@ -294,6 +426,18 @@
   "/imagenes/refrigeracion-normal/28/fabricante.webp": {
     "w": 900,
     "s": "/imagenes/refrigeracion-normal/28/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/5/fabricante.webp": {
+    "w": 800,
+    "s": "/imagenes/refrigeracion-normal/5/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/8/fabricante.webp": {
+    "w": 687,
+    "s": "/imagenes/refrigeracion-normal/8/fabricante-480.webp"
+  },
+  "/imagenes/refrigeracion-normal/9/fabricante.webp": {
+    "w": 733,
+    "s": "/imagenes/refrigeracion-normal/9/fabricante-480.webp"
   },
   "/imagenes/ssd/24/fabricante.webp": {
     "w": 900,
@@ -374,6 +518,10 @@
   "/imagenes/teclados/11/fabricante.webp": {
     "w": 900,
     "s": "/imagenes/teclados/11/fabricante-480.webp"
+  },
+  "/imagenes/teclados/13/fabricante.webp": {
+    "w": 900,
+    "s": "/imagenes/teclados/13/fabricante-480.webp"
   },
   "/imagenes/teclados/14/fabricante.webp": {
     "w": 900,

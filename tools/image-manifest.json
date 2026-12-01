@@ -15,7 +15,8 @@
   "22": "https://www.lg.com/us/monitors/lg-34u640b-b-ultrawide-monitor",
   "25": "https://www.lg.com/co/monitores/gaming/34g600a-b/",
   "28": "https://www.acer.com/us-en/monitors/gaming/nitro-vg0/pdp/UM.HV0AA.401",
-  "30": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg32wq3b/"
+  "30": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg32wq3b/",
+  "26": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27uq1a/"
  },
  "tarjetas-graficas": {
   "8": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx3050-o6g/",
@@ -44,7 +45,14 @@
   "9": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html",
   "11": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
   "13": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600x.html",
-  "30": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html"
+  "30": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html",
+  "1": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
+  "10": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x.html",
+  "15": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900xt.html",
+  "4": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800xt.html",
+  "5": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
+  "6": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x.html",
+  "7": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x.html"
  },
  "ssd": {
   "13": "https://americas.lexar.com/product/nm790-with-heatsink-m-2-2280-pcie-gen-4x4-nvme-ssd/",
@@ -65,7 +73,9 @@
   "23": "https://nzxt.com/products/h6-flow",
   "24": "https://nzxt.com/products/h6-flow-rgb",
   "27": "https://nzxt.com/products/h5-flow-rgb",
-  "30": "https://nzxt.com/products/h6-rgb-plus"
+  "30": "https://nzxt.com/products/h6-rgb-plus",
+  "12": "https://lian-li.com/product/lancool-217-inf/",
+  "13": "https://lian-li.com/product/lancool-217/"
  },
  "mouse": {
   "8": "https://www.logitechg.com/en-us/shop/p/g502-lightspeed-wireless-gaming-mouse",
@@ -79,7 +89,10 @@
   "26": "https://www.corsair.com/us/en/p/gaming-mouse/ch-9304211-na/scimitar-rgb-elite-optical-moba-mmo-gaming-mouse-ch-9304211-na",
   "27": "https://www.razer.com/gaming-mice/razer-viper-v3-pro-se",
   "28": "https://www.razer.com/gaming-mice/razer-viper-v3-pro",
-  "29": "https://www.gloriousgaming.com/products/model-d-2-wired-mouse"
+  "29": "https://www.gloriousgaming.com/products/model-d-2-wired-mouse",
+  "11": "https://www.razer.com/gaming-mice/razer-naga-v2-hyperspeed",
+  "18": "https://www.razer.com/gaming-mice/razer-deathadder-v3-hyperspeed",
+  "4": "https://www.razer.com/gaming-mice/razer-viper-v4-pro"
  },
  "audifonos": {
   "9": "https://www.razer.com/gaming-headsets/razer-blackshark-v3-x-hyperspeed",
@@ -90,7 +103,9 @@
   "19": "https://www.turtlebeach.com/products/stealth-700-gen-3-headset",
   "24": "https://www.logitechg.com/en-us/shop/p/a50-gen-4",
   "26": "https://hyperx.com/products/hyperx-cloud-ii",
-  "27": "https://hyperx.com/products/hyperx-cloud-alpha-wireless"
+  "27": "https://hyperx.com/products/hyperx-cloud-alpha-wireless",
+  "17": "https://www.razer.com/gaming-headsets/razer-barracuda-x-chroma",
+  "20": "https://www.razer.com/gaming-headsets/razer-barracuda"
  },
  "teclados": {
   "11": "https://www.razer.com/gaming-keyboards/razer-blackwidow-v4-tenkeyless-hyperspeed",
@@ -127,12 +142,33 @@
   "21": "https://www.arctic.de/us/Liquid-Freezer-III-Pro-240/ACFRE00178A",
   "22": "https://www.msi.com/Liquid-Cooling/MAG-CORELIQUID-A15-240",
   "24": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9060088-ww/nautilus-240-rs-liquid-cpu-cooler-cw-9060088-ww",
-  "27": "https://www.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-240"
+  "27": "https://www.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-240",
+  "13": "https://www.thermalright.com/product/aqua-elite-360-v3/",
+  "14": "https://www.thermalright.com/product/peerless-vision-360-argb-black/",
+  "16": "https://www.thermalright.com/product/frozen-notte-240-white-argb/",
+  "18": "https://www.thermalright.com/product/aqua-elite-240-argb-black-v6/",
+  "19": "https://www.thermalright.com/product/frozen-infinity-240-black/",
+  "20": "https://www.thermalright.com/product/frozen-infinity-240-white/",
+  "25": "https://www.thermalright.com/product/frozen-warframe-360-white-argb/",
+  "26": "https://www.thermalright.com/product/aqua-elite-360-white-v3/",
+  "28": "https://www.thermalright.com/product/magic-qube-360-argb-white/"
  },
  "refrigeracion-normal": {
   "26": "https://www.arctic.de/en/Freezer-36-Black/ACFRE00123A",
   "27": "https://www.arctic.de/us/Freezer-36-A-RGB-Black/ACFRE00124A",
-  "28": "https://www.arctic.de/us/Freezer-36"
+  "28": "https://www.arctic.de/us/Freezer-36",
+  "10": "https://noctua.at/en/products/nh-u12a-chromax-black",
+  "11": "https://noctua.at/en/products/nh-u12s-chromax-black",
+  "12": "https://noctua.at/en/products/nh-d12l-chromax-black",
+  "17": "https://www.thermalright.com/product/peerless-assassin-120-digital-argb-white/",
+  "18": "https://www.thermalright.com/product/peerless-assassin-140-digital-black/",
+  "19": "https://www.thermalright.com/product/peerless-assassin-120-digital-argb-black/",
+  "20": "https://www.thermalright.com/product/phantom-spirit-120-se/",
+  "23": "https://www.thermalright.com/product/peerless-assassin-120-vision-max-argb-white/",
+  "24": "https://www.thermalright.com/product/peerless-assassin-120-vision-max-argb-black/",
+  "5": "https://www.thermalright.com/product/peerless-assassin-120-se/",
+  "8": "https://noctua.at/en/products/nh-u12s-redux",
+  "9": "https://noctua.at/en/products/nh-u12a"
  },
  "memoria-ram": {
   "9": "https://www.corsair.com/us/en/p/memory/cmk32gx5m2e6000z36/vengeance-32gb-2x16gb-ddr5-dram-6000mt-s-cl36-memory-kit-cmk32gx5m2e6000z36",
