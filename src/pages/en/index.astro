@@ -66,20 +66,16 @@ const bestSellerProducts = [
     <link rel="alternate" hreflang="es" href="https://monckeygamer.com/" />
     <link rel="alternate" hreflang="en-US" href="https://monckeygamer.com/en/" />
     <link rel="alternate" hreflang="x-default" href="https://monckeygamer.com/" />
-    <meta name="description" content="PC gaming components at the best price: graphics cards, CPUs, RAM, SSDs and more. Premium quality with Amazon shipping. Build your setup!" />
+    <meta name="description" content="PC gaming components: graphics cards, CPUs, RAM, SSDs and more. Compare specs and buy on Amazon. Build your setup!" />
     <title>PC Gaming Components | Monckey Gamer</title>
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "OnlineStore",
+      "@type": "Organization",
       "name": "Monckey Gamer",
       "url": "https://monckeygamer.com/en/",
-      "description": "Online store for PC gaming components: graphics cards, processors, RAM, SSDs and peripherals at the best price with Amazon shipping.",
+      "description": "Catalog of PC gaming components: graphics cards, processors, RAM, SSDs and peripherals, with direct Amazon links.",
       "email": "contacto@monckeygamer.com",
       "inLanguage": "en-US",
-      "currenciesAccepted": "USD",
-      "paymentAccepted": "Amazon",
-      "priceRange": "$$",
-      "hasMap": false,
       "sameAs": ["https://www.tiktok.com/@monckeygamer1", "https://www.youtube.com/@monckeygamer", "https://www.instagram.com/monckeygamer/"]
     })} />
 
@@ -140,13 +136,13 @@ const bestSellerProducts = [
           <p class="hero-copy-description">Gear and components that take your performance to the next level</p>
           <p>A curated catalog of PC-building parts — graphics cards, power supplies, mechanical keyboards and liquid cooling. Maximum speed and real gamer style.</p>
           <div class="hero-actions">
-            <a class="btn btn-star" href="#coleccion">Best Sellers</a>
+            <a class="btn btn-star" href="#coleccion">Featured products</a>
             <a class="btn-secondary" href="#categorias">Browse categories</a>
           </div>
           <ul class="hero-facts">
             <li><strong>+{totalComponentes}</strong> components for gaming</li>
-            <li>Available 24/7</li>
-            <li>Warranty direct with Amazon</li>
+            <li>Compare and recommender</li>
+            <li>Buy on Amazon</li>
           </ul>
         </div>
       </section>
@@ -172,8 +168,8 @@ const bestSellerProducts = [
 
       <BestSellers
         id="coleccion"
-        eyebrow="Top sellers"
-        title="Best sellers"
+        eyebrow="Selection"
+        title="Featured products"
         products={bestSellerProducts}
       />
 

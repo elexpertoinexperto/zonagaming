@@ -18,6 +18,8 @@ const tSpecs = isEn ? 'Specifications' : 'Especificaciones';
 const tPrice = isEn ? 'Price' : 'Precio';
 const tPriceNote = isEn ? '*Check the price for your location' : '*Verifica el precio según tu ubicación';
 const tAmazon = isEn ? 'View on Amazon' : 'Ver en Amazon';
+// Aviso junto al botón: Amazon pide identificar los enlaces de afiliado de forma clara
+const tAfiliado = isEn ? 'Affiliate link: we earn a commission if you buy, at no extra cost to you.' : 'Enlace de afiliado: ganamos una comisión si compras, sin costo extra para ti.';
 // La foto de la ficha es la imagen más grande del primer pantallazo (la candidata a LCP): eager + prioridad alta, nunca lazy.
 // alt = keyword principal de la categoría (la del H1) + nombre del producto; la categoría sale de la URL de la ficha
 const altImagen = altProducto(claveDeRuta(Astro.url.pathname), nombre, lang);
@@ -45,6 +47,7 @@ const altImagen = altProducto(claveDeRuta(Astro.url.pathname), nombre, lang);
           {tAmazon}
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
+        <small class="afiliado-nota">{tAfiliado}</small>
       </div>
 
       <div class="especificaciones">
@@ -176,6 +179,12 @@ const altImagen = altProducto(claveDeRuta(Astro.url.pathname), nombre, lang);
     filter: brightness(1.1);
     transform: translateY(-1px);
     box-shadow: 0 6px 20px rgba(255, 153, 0, 0.4);
+  }
+
+  .afiliado-nota {
+    flex-basis: 100%;
+    color: var(--text-dim);
+    font-size: 0.8rem;
   }
 
   .especificaciones h2 {

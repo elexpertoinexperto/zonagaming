@@ -20,8 +20,9 @@ for (const f of lista) {
 }
 
 const t = isEn
-  ? { titulo: 'Filter by', limpiar: 'Clear filter', aria: 'Filter products by subcategory' }
-  : { titulo: 'Filtrar por', limpiar: 'Quitar filtro', aria: 'Filtrar productos por subcategoría' };
+  ? { titulo: 'Filter by', boton: 'Filter', limpiar: 'Clear filter', aria: 'Filter products by subcategory' }
+  : { titulo: 'Filtrar por', boton: 'Filtrar', limpiar: 'Quitar filtro', aria: 'Filtrar productos por subcategoría' };
+const activo = lista.find((f) => slugDe(f, lang) === actual);
 
 // Iconos de línea (24×24, trazo 1.8) para cada grupo
 const CHIP = '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>';
@@ -54,6 +55,14 @@ const icono = (clave: string) => ICONOS[clave] ?? ICONOS.tipo;
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
       {t.titulo}
     </span>
+
+    <!-- En móvil los grupos se pliegan detrás de este botón para que los productos aparezcan en el primer pantallazo -->
+    <button type="button" class="filtros-boton" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      <span>{t.boton}</span>
+      {activo ? <span class="fg-valor">{etiqueta(activo, lang)}</span> : <small>{grupos.length}</small>}
+      <svg class="fg-flecha" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
 
     {grupos.map((g) => {
       const sel = g.filtros.find((f) => slugDe(f, lang) === actual);
@@ -110,6 +119,12 @@ const icono = (clave: string) => ICONOS[clave] ?? ICONOS.tipo;
 )}
 
 <script>
+  // Botón «Filtrar» del móvil: despliega y pliega los grupos
+  document.querySelectorAll<HTMLButtonElement>('.filtros-boton').forEach((b) => b.addEventListener('click', () => {
+    const abierto = b.closest('.filtros')?.classList.toggle('abierto') ?? false;
+    b.setAttribute('aria-expanded', String(abierto));
+  }));
+
   // Cierra el menú abierto al hacer clic fuera o con Escape, y lo alinea a la derecha si se saldría de la pantalla
   const grupos = () => Array.from(document.querySelectorAll<HTMLDetailsElement>('.filtros .fg'));
   document.addEventListener('click', (e) => {
@@ -153,6 +168,8 @@ const icono = (clave: string) => ICONOS[clave] ?? ICONOS.tipo;
   .fg {
     position: relative;
   }
+
+  .filtros-boton { display: none; }
 
   .fg > summary {
     display: inline-flex;
@@ -315,6 +332,33 @@ const icono = (clave: string) => ICONOS[clave] ?? ICONOS.tipo;
     }
     ul.dos-columnas { grid-template-columns: 1fr; min-width: 0; }
     .filtros-limpiar { justify-content: center; border: 1px solid var(--line); }
+    .filtros-etiqueta { display: none; }
+    .filtros-boton {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      border: 1px solid rgba(124, 255, 203, 0.35);
+      background: rgba(124, 255, 203, 0.08);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filtros-boton svg:first-child { color: var(--accent); }
+    .filtros-boton small { color: var(--text-dim); font-weight: 500; }
+    .filtros-boton .fg-flecha { margin-left: auto; transition: transform 0.25s var(--ease); }
+    .filtros.abierto .filtros-boton .fg-flecha { transform: rotate(180deg); }
+    /* plegado: solo se ven el botón y, si hay un filtro puesto, «Quitar filtro» */
+    .filtros:not(.abierto) .fg { display: none; }
+    /* sin JavaScript se ven todos los grupos, como antes */
+    @media (scripting: none) {
+      .filtros-boton { display: none; }
+      .filtros:not(.abierto) .fg { display: block; }
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

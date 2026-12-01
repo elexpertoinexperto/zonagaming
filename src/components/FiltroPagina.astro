@@ -96,10 +96,10 @@ const schema = [
 
 const primeraImagen = items.find((p: any) => !String(p.imagenUrl).includes('placeholder'))?.imagenUrl;
 const t = isEn
-  ? { back: 'Back to Home', all: `See all ${plural}`, avail: 'products found', stock: 'Verified stock and secure shipping',
+  ? { back: 'Back to Home', all: `See all ${plural}`, avail: 'products found', stock: 'Buy directly on Amazon',
       sort: 'Sort by', rec: 'Featured (with photo first)', def: 'Price: low to high', desc: 'Price: high to low', quick: 'Quick guide', cheapest: 'Cheapest', priciest: 'Most expensive',
       brands: 'Brands in this selection', more: `More ${plural}`, small: catNombre }
-  : { back: 'Volver al Home', all: `Ver todas las ${plural}`, avail: 'productos encontrados', stock: 'Stock validado y envío seguro vía Amazon',
+  : { back: 'Volver al Home', all: `Ver todas las ${plural}`, avail: 'productos encontrados', stock: 'Compra directa en Amazon',
       sort: 'Ordenar por', rec: 'Destacados (con foto primero)', def: 'Precio: de menor a mayor', desc: 'Precio: de mayor a menor', quick: 'Guía rápida', cheapest: 'El más económico', priciest: 'El más completo / caro',
       brands: 'Marcas en esta selección', more: `Más ${plural}`, small: catNombre };
 ---

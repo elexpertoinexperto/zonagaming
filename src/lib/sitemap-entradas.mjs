@@ -93,6 +93,7 @@ export function listarEntradas() {
 
   add('/blog/', 'blog', () => [archivo('src/pages/blog.astro'), archivo('src/data/blog-es.ts')], () => [archivo('src/pages/en/blog/index.astro'), archivo(EN_TS)]);
   add('/contacto/', 'pages', () => [archivo('src/pages/contacto/index.astro')], () => [archivo('src/pages/en/contacto/index.astro')]);
+  add('/privacidad/', 'pages', () => [archivo('src/pages/privacidad/index.astro'), archivo('src/components/PoliticaPrivacidad.astro')], () => [archivo('src/pages/en/privacy/index.astro'), archivo('src/components/PoliticaPrivacidad.astro')]);
 
   for (const slug of blogSlugs) {
     add(`/blog/${slug}/`, 'blog', () => [archivo(`src/pages/blog/${slug}.astro`)], () => [archivo(`src/pages/en/blog/${slug}.astro`)]);

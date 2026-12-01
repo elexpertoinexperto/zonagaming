@@ -50,12 +50,14 @@ const t = isEn
       made: UI_EN.footer.made,
       follow: 'Follow us',
       followDesc: 'Deals and Amazon links on our channels',
+      privacy: 'Privacy and affiliates',
+      affiliate: 'As an Amazon Associate I earn from qualifying purchases. If you buy through our links, you pay no extra.',
     }
   : {
       tagline1: 'El setup perfecto',
       tagline2: 'empieza aquí.',
-      desc: 'Componentes PC para gaming seleccionados al detalle. Envío rápido vía Amazon.',
-      badge: 'Tienda activa · 24/7',
+      desc: 'Componentes PC para gaming seleccionados al detalle, con enlace directo a Amazon.',
+      badge: 'Catálogo gaming · compras en Amazon',
       catalogs: 'Catálogos',
       info: 'Información',
       blog: 'Blog',
@@ -64,7 +66,11 @@ const t = isEn
       made: 'Hecho para gamers, por gamers',
       follow: 'Síguenos',
       followDesc: 'Ofertas y enlaces de Amazon en nuestros canales',
+      privacy: 'Privacidad y afiliados',
+      affiliate: 'Como Afiliado de Amazon, Monckey Gamer obtiene ingresos por las compras que califican (As an Amazon Associate I earn from qualifying purchases). Si compras desde nuestros enlaces, no pagas más.',
     };
+// Aviso obligatorio del Programa de Afiliados de Amazon: visible en todas las páginas
+const privacyHref = isEn ? '/en/privacy/' : '/privacidad/';
 ---
 
 <footer>
@@ -116,6 +122,7 @@ const t = isEn
       <ul>
         <li><a href={`${prefix}/blog/`}>{t.blog}</a></li>
         <li><a href={`${prefix}/contacto/`}>{t.contact}</a></li>
+        <li><a href={privacyHref}>{t.privacy}</a></li>
         <li><a href="/sitemap.xml">{t.sitemap}</a></li>
       </ul>
 
@@ -129,6 +136,8 @@ const t = isEn
       </div>
     </nav>
   </div>
+
+  <p class="footer-afiliado">{t.affiliate}</p>
 
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 Monckey Gamer</span>
@@ -329,6 +338,15 @@ const t = isEn
 
   .footer-lang-btn:hover { color: var(--text); }
   .footer-lang-active { color: var(--accent); }
+
+  .footer-afiliado {
+    margin: 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
 
   /* Barra inferior */
   .footer-bottom {

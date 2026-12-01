@@ -123,6 +123,14 @@ Todo se ejecuta desde la raíz del proyecto (`D:\Proyecto Astro\zona-gaming`).
   al añadir productos, subcategorías o artículos aparecen solos. Se descarga solo al abrir la lupa (o al pasar el ratón por ella). Sin imágenes a propósito.
 - Para las campañas manda eventos a GTM/GA4: `site_search` (término + nº de resultados), `site_search_no_results` y `site_search_select` (destino).
 
+## Reglas legales de lo que se publica — 30-nov-2026
+
+- **Aviso de afiliado de Amazon** en el pie de TODAS las páginas (`Footer.astro`, incluye la frase oficial «As an Amazon Associate I earn from qualifying purchases») y junto a los botones de compra
+  (`ProductCard.astro` «Enlace de afiliado», `ProductoDetalle.astro`). Todo enlace a Amazon lleva `rel="sponsored noopener noreferrer"` y la etiqueta `mockeygamer-20`.
+- **Privacidad** (`/privacidad/` y `/en/privacy/`, `PoliticaPrivacidad.astro`): describe lo que la web usa de verdad (GA4 y Clarity por GTM, Cloudflare, Google Fonts, portadas de Steam). Si se añade o quita una
+  herramienta, actualizar el texto y la fecha. Pendiente: banner de consentimiento (la analítica se carga sin pedir permiso).
+- **No afirmar lo que no se comprueba**: nada de «más vendidos», «stock validado», «garantía/devoluciones», «envío Amazon», «opiniones» ni «precio actualizado». Los precios son aproximados (asterisco + aviso).
+
 ## Idioma de las páginas (`src/lib/idioma.mjs`)
 
 - Español = **es** (genérico, toda Latinoamérica) e inglés = **en-US** (Estados Unidos), igual que el hreflang y `og:locale`: `<html lang>` (SiteLayout y las dos portadas) y el `inLanguage` del JSON-LD usan `codigoIdioma(lang)`.

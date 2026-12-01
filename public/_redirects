@@ -1,2 +1,30 @@
 /sitemap-es.xml /sitemap-pages-es.xml 301
 /sitemap-en.xml /sitemap-pages-en.xml 301
+
+# Black Friday terminó: cada página temporal va a su categoría permanente
+/black-friday/ / 301
+/en/black-friday/ /en/ 301
+/black-friday/tarjetas-graficas/ /tarjetas-graficas/ 301
+/en/black-friday/graphics-cards/ /en/graphics-cards/ 301
+/black-friday/procesadores/ /procesadores/ 301
+/en/black-friday/processors/ /en/processors/ 301
+/black-friday/memoria-ram/ /memoria-ram/ 301
+/en/black-friday/ram-memory/ /en/ram-memory/ 301
+/black-friday/ssd/ /ssd/ 301
+/en/black-friday/ssd/ /en/ssd/ 301
+/black-friday/fuentes-de-poder/ /fuentes-de-poder/ 301
+/en/black-friday/power-supplies/ /en/power-supplies/ 301
+/black-friday/refrigeracion-liquida/ /refrigeracion-liquida/ 301
+/en/black-friday/liquid-cooling/ /en/liquid-cooling/ 301
+/black-friday/refrigeracion-normal/ /refrigeracion-normal/ 301
+/en/black-friday/air-cooling/ /en/air-cooling/ 301
+/black-friday/gabinetes-gamer/ /gabinetes-gamer/ 301
+/en/black-friday/gaming-cases/ /en/gaming-cases/ 301
+/black-friday/teclados/ /teclados/ 301
+/en/black-friday/keyboards/ /en/keyboards/ 301
+/black-friday/mouse/ /mouse/ 301
+/en/black-friday/gaming-mice/ /en/gaming-mice/ 301
+/black-friday/audifonos/ /audifonos/ 301
+/en/black-friday/headsets/ /en/headsets/ 301
+/black-friday/monitores/ /monitores/ 301
+/en/black-friday/gaming-monitors/ /en/gaming-monitors/ 301

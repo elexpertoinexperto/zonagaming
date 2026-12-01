@@ -31,6 +31,9 @@ const cmpCat = claveDeRuta(hrefFicha);
 const cmpId = Number((hrefFicha.match(/-([0-9]+)[/]$/) ?? [])[1]);
 const idioma = hrefFicha.startsWith('/en/') ? 'en' : lang;
 const tCompare = idioma === 'en' ? 'Compare' : 'Comparar';
+// Botón directo a Amazon en la tarjeta, con su aviso de enlace de afiliado al lado (Amazon pide identificarlo)
+const tAmazon = idioma === 'en' ? 'View on Amazon' : 'Ver en Amazon';
+const tAfiliado = idioma === 'en' ? 'Affiliate link' : 'Enlace de afiliado';
 const tPriceNote = idioma === 'en' ? '*Check the price for your location' : '*Verifica el precio según tu ubicación';
 const altImagen = altProducto(claveDeRuta(hrefFicha), product.name, hrefFicha.startsWith('/en/') ? 'en' : lang);
 ---
@@ -59,7 +62,11 @@ const altImagen = altProducto(claveDeRuta(hrefFicha), product.name, hrefFicha.st
         {product.detailHref && (
           <a class="btn btn-small" href={product.detailHref}>{tDetails}</a>
         )}
+        {product.amazonHref && (
+          <a class="btn btn-small btn-amazon" href={product.amazonHref} target="_blank" rel="sponsored noopener noreferrer">{tAmazon}</a>
+        )}
       </div>
+      {product.amazonHref && <small class="afiliado-nota">{tAfiliado}</small>}
     </div>
     {cmpCat && cmpId > 0 && (
       <label class="cmp-check">
@@ -71,6 +78,14 @@ const altImagen = altProducto(claveDeRuta(hrefFicha), product.name, hrefFicha.st
 </article>
 
 <style>
+  .afiliado-nota {
+    display: block;
+    margin-top: -6px;
+    font-size: 0.68rem;
+    text-align: right;
+    color: var(--text-dim);
+  }
+
   .brand-tag {
     display: inline-block;
     font-size: 0.7rem;

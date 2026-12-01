@@ -838,6 +838,9 @@ header {
 
 .product-card-actions .btn-small {
   width: 100%;
+  padding-inline: 6px;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 .product-card-actions .btn-amazon {

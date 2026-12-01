@@ -27,7 +27,7 @@ if (!producto) {
   return Astro.redirect(`/en/${categoria}/`);
 }
 
-const metaDescription = `${nombreCortoUnico(producto, productosCategoria, 58)} at the best price at Monckey Gamer. Specs, reviews and Amazon shipping.`;
+const metaDescription = `${nombreCortoUnico(producto, productosCategoria, 58)} at Monckey Gamer. Specs, approximate price and Amazon link.`;
 ---
 
 <SiteLayout title={`${producto.nombre} | Monckey Gamer`} description={metaDescription} robots="index, follow">

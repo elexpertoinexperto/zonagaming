@@ -10,7 +10,7 @@
 // ordenan por precio actual del catálogo y le dicen al visitante que confirme el precio final en Amazon.
 
 export const BLACK_FRIDAY = {
-  activo: true,                        // false = no se generan las páginas ni entran en los sitemaps (lo cambia tools/black-friday-cerrar.mjs)
+  activo: false,                        // false = no se generan las páginas ni entran en los sitemaps (lo cambia tools/black-friday-cerrar.mjs)
   anio: 2026,
   viernes: '2026-11-27',               // Black Friday 2026 (el viernes tras Thanksgiving, jueves 26)
   cyberMonday: '2026-11-30',

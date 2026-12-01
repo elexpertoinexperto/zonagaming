@@ -55,12 +55,12 @@ export function textoSub({ kw, sec, ter, total, min, max, lang, hrefCategoria, n
   const p1 = es
     ? [
         `Si estás buscando ${kw}, aquí encuentras ${total} opciones del catálogo de ${MARCA}, ordenadas de la más barata a la más cara y con enlace directo a Amazon.`,
-        `Esta selección de ${kw} reúne ${total} productos con precio actualizado, desde $${lo} hasta $${hi} USD, para que compares especificaciones sin salir de la página.`,
+        `Esta selección de ${kw} reúne ${total} productos con precio aproximado, desde $${lo} hasta $${hi} USD, para que compares especificaciones sin salir de la página.`,
         `¿Quieres comprar ${kw}? Estas son las ${total} opciones que tenemos, con sus especificaciones y el precio de cada una, listas para comprar en Amazon.`,
       ][v]
     : [
         `If you are looking for ${kw}, you will find ${total} options from the ${MARCA} catalog here, sorted from cheapest to most expensive and linked straight to Amazon.`,
-        `This ${kw} selection gathers ${total} products with up-to-date prices, from $${lo} to $${hi} USD, so you can compare specs without leaving the page.`,
+        `This ${kw} selection gathers ${total} products with approximate prices, from $${lo} to $${hi} USD, so you can compare specs without leaving the page.`,
         `Want to buy ${kw}? These are the ${total} options we have, with the specs and price of each one, ready to buy on Amazon.`,
       ][v];
   const parrafos = [p1];
@@ -107,8 +107,8 @@ export function parrafoMadre({ grupo, etiqueta, madre, total, lang }) {
         : `If you game at ${etiqueta.replace(/^for\s+/i, '')}, these ${madre} fit best: ${total} models with the VRAM and power that resolution needs.`;
     case 'marca':
       return es
-        ? `${mayus(madre)} ${etiqueta}: ${total} modelos de la marca en nuestro catálogo, con precio y especificaciones actualizados.`
-        : `${etiqueta} ${madre}: ${total} models from the brand in our catalog, with up-to-date prices and specs.`;
+        ? `${mayus(madre)} ${etiqueta}: ${total} modelos de la marca en nuestro catálogo, con precio aproximado y especificaciones.`
+        : `${etiqueta} ${madre}: ${total} models from the brand in our catalog, with approximate prices and specs.`;
     case 'precio':
       return es
         ? `${mayus(madre)} ${etiqueta}: ${total} opciones ordenadas de la más barata a la más cara.`

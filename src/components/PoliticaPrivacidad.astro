@@ -1,0 +1,108 @@
+---
+// Política de privacidad y aviso de afiliados (ES y EN). Describe SOLO lo que la web hace de verdad: si se añade o quita una herramienta
+// de medición (hoy: Google Analytics 4 y Microsoft Clarity vía Google Tag Manager, y las métricas de Cloudflare) hay que actualizar este texto.
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const isEn = lang === 'en';
+const contacto = isEn ? '/en/contacto/' : '/contacto/';
+
+type Bloque = { h: string; p?: string[]; ul?: string[] };
+const enlace = (url: string, texto: string) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${texto}</a>`;
+
+const GOOGLE = 'https://policies.google.com/privacy';
+const MICROSOFT = 'https://privacy.microsoft.com/privacystatement';
+const CLOUDFLARE = 'https://www.cloudflare.com/privacypolicy/';
+const AMAZON = 'https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ';
+
+const es: Bloque[] = [
+  { h: 'Quiénes somos', p: [
+    'Monckey Gamer (monckeygamer.com) es un catálogo informativo de componentes y periféricos para PC. No vendemos productos ni cobramos pagos: los enlaces de compra te llevan a Amazon, donde se hace la compra.',
+    `Somos el responsable del tratamiento de los datos de esta web. Para cualquier consulta o solicitud sobre tus datos, escríbenos desde la <a href="${contacto}">página de contacto</a>.`,
+  ] },
+  { h: 'Aviso de afiliados', p: [
+    'Como Afiliado de Amazon, Monckey Gamer obtiene ingresos por las compras que califican (<em>As an Amazon Associate I earn from qualifying purchases</em>).',
+    'Si compras a través de nuestros enlaces podemos recibir una comisión, sin que pagues más por ello. Los precios que mostramos son aproximados: el precio y la disponibilidad que valen son los que Amazon muestre en el momento de la compra.',
+    'Amazon y el logotipo de Amazon son marcas de Amazon.com, Inc. o de sus filiales. Las marcas de los productos pertenecen a sus propietarios.',
+  ] },
+  { h: 'Qué datos se recogen', p: ['No pedimos que crees una cuenta ni tenemos formularios de registro o de pago. Al navegar se recogen datos técnicos y de uso mediante estas herramientas:'], ul: [
+    `<strong>Google Analytics 4</strong> (cargado con Google Tag Manager): páginas visitadas, clics, términos que escribes en el buscador del sitio, tipo de dispositivo, ubicación aproximada e identificadores en cookies. ${enlace(GOOGLE, 'Privacidad de Google')}.`,
+    `<strong>Microsoft Clarity</strong>: registra cómo usas la página (clics, desplazamiento, movimientos del puntero y reproducciones de la sesión) para mejorar el diseño. Usa cookies. Microsoft también puede tratar esos datos según su ${enlace(MICROSOFT, 'declaración de privacidad')}.`,
+    `<strong>Cloudflare</strong> (alojamiento y métricas de rendimiento): procesa la dirección IP y datos técnicos de cada visita para servir la web y protegerla. ${enlace(CLOUDFLARE, 'Privacidad de Cloudflare')}.`,
+    `<strong>Tipografías y portadas de terceros</strong>: tu navegador descarga las fuentes de Google Fonts, las portadas de juegos desde los servidores de Steam y algunas fotos desde las webs de los fabricantes; esos servidores reciben tu dirección IP.`,
+    '<strong>Almacenamiento en tu navegador</strong>: el comparador guarda en tu propio dispositivo los productos que marcas; esa lista no se nos envía como cuenta ni como perfil.',
+    '<strong>Correo</strong>: si nos escribes, recibimos tu dirección y el contenido del mensaje, y los usamos solo para responderte.',
+    `<strong>Amazon</strong>: al pulsar un enlace de compra entras en Amazon, que usa sus propias cookies. Nosotros recibimos informes de comisiones, no tus datos de compra personales. ${enlace(AMAZON, 'Aviso de privacidad de Amazon')}.`,
+  ] },
+  { h: 'Para qué los usamos', ul: ['Saber qué contenido es útil y mejorar la web.', 'Detectar errores y proteger el sitio.', 'Atribuir las comisiones de afiliado (lo hace Amazon).', 'Responder a los mensajes que nos envíes.'] },
+  { h: 'Cookies y cómo controlarlas', p: [
+    'Las herramientas de medición se cargan al visitar la web y pueden guardar cookies. Puedes borrarlas o bloquearlas desde los ajustes de tu navegador, usar el modo privado o un bloqueador de rastreadores. La web sigue funcionando sin ellas.',
+  ] },
+  { h: 'Tus derechos', p: [
+    'Puedes pedirnos conocer, actualizar, rectificar o eliminar tus datos y revocar tu autorización, conforme a la Ley 1581 de 2012 de Colombia y a las leyes de protección de datos que te apliquen. Escríbenos desde la página de contacto.',
+    `En Colombia también puedes presentar una queja ante la ${enlace('https://www.sic.gov.co/', 'Superintendencia de Industria y Comercio')}.`,
+  ] },
+  { h: 'Conservación, transferencias y cambios', p: [
+    'Cada proveedor conserva los datos durante los plazos indicados en sus políticas y puede tratarlos en servidores fuera de tu país.',
+    'Si cambiamos las herramientas o la forma de tratar los datos, actualizaremos esta página y su fecha.',
+  ] },
+];
+
+const en: Bloque[] = [
+  { h: 'Who we are', p: [
+    'Monckey Gamer (monckeygamer.com) is an informational catalog of PC components and peripherals. We do not sell products or take payments: buy links take you to Amazon, where the purchase happens.',
+    `We are responsible for the data handled on this website. For any question or request about your data, write to us from the <a href="${contacto}">contact page</a>.`,
+  ] },
+  { h: 'Affiliate disclosure', p: [
+    '<strong>As an Amazon Associate I earn from qualifying purchases.</strong>',
+    'If you buy through our links we may receive a commission, at no extra cost to you. The prices we show are approximate: the price and availability that apply are the ones Amazon shows at the time of purchase.',
+    'Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Product brands belong to their owners.',
+  ] },
+  { h: 'What data is collected', p: ['We do not ask you to create an account and we have no sign-up or payment forms. While you browse, technical and usage data is collected by these tools:'], ul: [
+    `<strong>Google Analytics 4</strong> (loaded with Google Tag Manager): pages visited, clicks, terms you type in the site search, device type, approximate location and cookie identifiers. ${enlace(GOOGLE, 'Google privacy policy')}.`,
+    `<strong>Microsoft Clarity</strong>: records how you use the page (clicks, scrolling, pointer movements and session replays) to improve the design. It uses cookies. Microsoft may also process this data under its ${enlace(MICROSOFT, 'privacy statement')}.`,
+    `<strong>Cloudflare</strong> (hosting and performance metrics): processes the IP address and technical data of each visit to serve and protect the site. ${enlace(CLOUDFLARE, 'Cloudflare privacy policy')}.`,
+    `<strong>Third-party fonts and covers</strong>: your browser downloads fonts from Google Fonts, game covers from Steam servers and some photos from manufacturer websites; those servers receive your IP address.`,
+    '<strong>Browser storage</strong>: the comparison tool stores the products you tick on your own device; that list is not sent to us as an account or profile.',
+    '<strong>Email</strong>: if you write to us, we receive your address and message and use them only to reply.',
+    `<strong>Amazon</strong>: when you click a buy link you enter Amazon, which uses its own cookies. We receive commission reports, not your personal purchase data. ${enlace(AMAZON, 'Amazon privacy notice')}.`,
+  ] },
+  { h: 'How we use it', ul: ['To learn which content is useful and improve the website.', 'To detect errors and protect the site.', 'To attribute affiliate commissions (done by Amazon).', 'To answer the messages you send us.'] },
+  { h: 'Cookies and how to control them', p: [
+    'Measurement tools load when you visit the website and may store cookies. You can delete or block them in your browser settings, use private mode or a tracker blocker. The website keeps working without them.',
+  ] },
+  { h: 'Your rights', p: [
+    'You can ask to access, update, correct or delete your data and withdraw your authorization, under Colombian Law 1581 of 2012 and any data protection laws that apply to you. Write to us from the contact page.',
+  ] },
+  { h: 'Retention, transfers and changes', p: [
+    'Each provider keeps data for the periods stated in its policies and may process it on servers outside your country.',
+    'If we change the tools or the way data is handled, we will update this page and its date.',
+  ] },
+];
+
+const bloques = isEn ? en : es;
+const t = isEn
+  ? { h1: 'Privacy policy and affiliate disclosure', fecha: 'Last updated: November 30, 2026' }
+  : { h1: 'Política de privacidad y aviso de afiliados', fecha: 'Última actualización: 30 de noviembre de 2026' };
+---
+
+<section class="legal">
+  <h1>{t.h1}</h1>
+  <p class="legal-fecha">{t.fecha}</p>
+  {bloques.map((b) => (
+    <Fragment>
+      <h2>{b.h}</h2>
+      {b.p?.map((x) => <p set:html={x} />)}
+      {b.ul && <ul>{b.ul.map((x) => <li set:html={x} />)}</ul>}
+    </Fragment>
+  ))}
+</section>
+
+<style>
+  .legal { max-width: 760px; margin: 56px auto 0; line-height: 1.75; color: var(--text-muted); }
+  .legal h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; color: var(--text); letter-spacing: -0.02em; }
+  .legal h2 { margin: 36px 0 10px; font-size: 1.2rem; color: var(--text); }
+  .legal ul { padding-left: 20px; display: grid; gap: 10px; }
+  .legal-fecha { margin: 0; font-size: 0.86rem; color: var(--text-dim); }
+  .legal :global(a) { color: var(--accent); }
+  .legal :global(strong) { color: var(--text); }
+</style>
