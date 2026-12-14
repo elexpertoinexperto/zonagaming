@@ -1,5 +1,6 @@
 ---
 import CompareTray from './CompareTray.astro';
+import AvisoCookies from './AvisoCookies.astro';
 import { CATS_EN, UI_EN, SLUG_EN, toEnPath, toEsPath } from '../i18n/en';
 
 // Idioma derivado de la URL: /en/... es inglés
@@ -51,6 +52,8 @@ const t = isEn
       follow: 'Follow us',
       followDesc: 'Deals and Amazon links on our channels',
       privacy: 'Privacy and affiliates',
+      cookies: 'Cookie preferences',
+      miPc: 'My PC',
       affiliate: 'As an Amazon Associate I earn from qualifying purchases. If you buy through our links, you pay no extra.',
     }
   : {
@@ -67,6 +70,8 @@ const t = isEn
       follow: 'Síguenos',
       followDesc: 'Ofertas y enlaces de Amazon en nuestros canales',
       privacy: 'Privacidad y afiliados',
+      cookies: 'Preferencias de cookies',
+      miPc: 'Mi computadora',
       affiliate: 'Como Afiliado de Amazon, Monckey Gamer obtiene ingresos por las compras que califican (As an Amazon Associate I earn from qualifying purchases). Si compras desde nuestros enlaces, no pagas más.',
     };
 // Aviso obligatorio del Programa de Afiliados de Amazon: visible en todas las páginas
@@ -122,7 +127,9 @@ const privacyHref = isEn ? '/en/privacy/' : '/privacidad/';
       <ul>
         <li><a href={`${prefix}/blog/`}>{t.blog}</a></li>
         <li><a href={`${prefix}/contacto/`}>{t.contact}</a></li>
+        <li><a href={isEn ? '/en/my-pc/' : '/mi-computadora/'}>{t.miPc}</a></li>
         <li><a href={privacyHref}>{t.privacy}</a></li>
+        <li><button type="button" class="footer-cookies" data-abrir-cookies>{t.cookies}</button></li>
         <li><a href="/sitemap.xml">{t.sitemap}</a></li>
       </ul>
 
@@ -146,6 +153,7 @@ const privacyHref = isEn ? '/en/privacy/' : '/privacidad/';
 </footer>
 
 <CompareTray />
+<AvisoCookies />
 
 <script>
   import '../scripts/fx.ts';
@@ -347,6 +355,17 @@ const privacyHref = isEn ? '/en/privacy/' : '/privacidad/';
     font-size: 0.84rem;
     line-height: 1.6;
   }
+
+  .footer-cookies {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .footer-cookies:hover { color: var(--accent); }
 
   /* Barra inferior */
   .footer-bottom {

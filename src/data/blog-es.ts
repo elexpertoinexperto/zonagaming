@@ -3,6 +3,14 @@ export type ArticuloBlog = { titulo: string; resumen: string; href: string; tag:
 
 export const ARTICULOS_ES: ArticuloBlog[] = [
   {
+    "titulo": "Regalos para gamers en Navidad 2026",
+    "resumen": "Ideas por presupuesto, desde menos de 50 dólares: mouse, audífonos, teclados, monitores y piezas para mejorar su PC.",
+    "href": "/blog/regalos-para-gamers-en-navidad/",
+    "tag": "Guías de compra",
+    "fecha": "13 de diciembre de 2026",
+    "tiempoLectura": "5 min"
+  },
+  {
     "titulo": "Beneficios de tener un audífono gamer inalámbrico",
     "resumen": "Libertad de movimiento, sin latencia perceptible y autonomía para sesiones largas. Por qué los gamers están cambiando al inalámbrico en 2026.",
     "href": "/blog/beneficios-audifono-gamer-inalambrico/",

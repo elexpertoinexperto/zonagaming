@@ -43,7 +43,7 @@ const altImagen = altProducto(claveDeRuta(Astro.url.pathname), nombre, lang);
           <p class="precio">${precio.toFixed(2)} <small>USD</small>*</p>
           <small class="price-note">{tPriceNote}</small>
         </div>
-        <a href={enlaceAmazon} target="_blank" rel="sponsored noopener noreferrer" class="btn-amazon">
+        <a href={enlaceAmazon} target="_blank" rel="sponsored noopener noreferrer" class="btn-amazon" data-producto={nombre} data-ubicacion="ficha">
           {tAmazon}
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>

@@ -1,0 +1,81 @@
+---
+// Aviso de cookies + evento de clics a Amazon. Va en el pie (todas las páginas).
+// La decisión se guarda en este navegador (mg-cookies: 'si' | 'no'); Gtm.astro la lee antes de cargar las etiquetas.
+// El enlace «Preferencias de cookies» del pie (data-abrir-cookies) vuelve a abrirlo para cambiar de opinión.
+const pathname = Astro.url.pathname;
+const isEn = pathname === '/en' || pathname.startsWith('/en/');
+const t = isEn
+  ? { titulo: 'Cookies', texto: 'We use measurement cookies (Google Analytics and Microsoft Clarity) to learn what is useful to you. You decide.', mas: 'Privacy policy', no: 'Reject', si: 'Accept', href: '/en/privacy/' }
+  : { titulo: 'Cookies', texto: 'Usamos cookies de medición (Google Analytics y Microsoft Clarity) para saber qué te sirve. Tú decides.', mas: 'Política de privacidad', no: 'Rechazar', si: 'Aceptar', href: '/privacidad/' };
+---
+
+<div id="aviso-cookies" class="cookies" role="dialog" aria-labelledby="cookies-titulo" hidden>
+  <p id="cookies-titulo" class="cookies-titulo">{t.titulo}</p>
+  <p class="cookies-texto">{t.texto} <a href={t.href}>{t.mas}</a></p>
+  <div class="cookies-botones">
+    <button type="button" data-cookies="no">{t.no}</button>
+    <button type="button" data-cookies="si">{t.si}</button>
+  </div>
+</div>
+
+<script>
+  const caja = document.getElementById('aviso-cookies');
+  const lee = () => { try { return localStorage.getItem('mg-cookies'); } catch { return null; } };
+  if (caja && !lee()) caja.hidden = false;
+  document.querySelectorAll('[data-abrir-cookies]').forEach((b) => b.addEventListener('click', () => { if (caja) caja.hidden = false; }));
+  caja?.querySelectorAll<HTMLButtonElement>('button[data-cookies]').forEach((b) => b.addEventListener('click', () => {
+    const si = b.dataset.cookies === 'si';
+    const antes = lee();
+    try { localStorage.setItem('mg-cookies', si ? 'si' : 'no'); } catch { /* sin almacenamiento: se vuelve a preguntar */ }
+    (window as any).gtag?.('consent', 'update', { analytics_storage: si ? 'granted' : 'denied' });
+    (window as any).dataLayer?.push({ event: 'cookie_consent', consentimiento: si ? 'aceptado' : 'rechazado' });
+    caja.hidden = true;
+    // Si retira un permiso que había dado, se recarga para que las etiquetas de terceros dejen de estar activas
+    if (!si && antes === 'si') location.reload();
+  }));
+
+  // Clics a Amazon: todos los enlaces de afiliado llevan la clase «btn-amazon». Además se manda el evento «amazon_click» a GTM.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a.btn-amazon');
+    if (!a) return;
+    (window as any).dataLayer?.push({
+      event: 'amazon_click',
+      amazon_producto: a.dataset.producto ?? '',
+      amazon_ubicacion: a.dataset.ubicacion ?? '',
+      amazon_url: a.href,
+    });
+  }, true);
+</script>
+
+<style>
+  .cookies {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 90;
+    width: min(380px, calc(100vw - 32px));
+    padding: 18px;
+    border-radius: var(--r-lg);
+    border: 1px solid rgba(124, 255, 203, 0.28);
+    background: var(--navy);
+    box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.75);
+  }
+  .cookies[hidden] { display: none; }
+  .cookies-titulo { margin: 0 0 6px; font-weight: 700; color: var(--text); }
+  .cookies-texto { margin: 0 0 14px; font-size: 0.86rem; line-height: 1.55; color: var(--text-muted); }
+  .cookies-texto a { color: var(--accent); }
+  /* Aceptar y rechazar pesan lo mismo a la vista */
+  .cookies-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cookies-botones button {
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cookies-botones button:hover, .cookies-botones button:focus-visible { background: rgba(124, 255, 203, 0.14); }
+</style>

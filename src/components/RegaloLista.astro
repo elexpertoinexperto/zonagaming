@@ -1,0 +1,51 @@
+---
+// Lista de ideas de regalo dentro de un artículo: tarjetas con foto, precio del catálogo, botón de Amazon y ficha.
+// Si un precio se sale del tramo del título (min–max) el build falla, para que la guía no prometa un presupuesto que ya no es.
+import { pieza } from '../lib/piezas.mjs';
+
+type Idea = { cat: string; id: number; nota: string };
+interface Props { lang?: 'es' | 'en'; ideas: Idea[]; min?: number; max?: number }
+const { lang = 'es', ideas, min = 0, max = Infinity } = Astro.props;
+const es = lang !== 'en';
+
+const lista = ideas.map((i) => {
+  const p = pieza(i.cat, i.id, lang);
+  if (p.precio < min || p.precio >= max) throw new Error(`[RegaloLista] ${p.nombre} cuesta $${p.precio} y el tramo es $${min}–$${max}`);
+  return { ...p, nota: i.nota };
+});
+const t = es ? { ver: 'Ver en Amazon', ficha: 'Detalles', aviso: '*Precio aproximado' } : { ver: 'View on Amazon', ficha: 'Details', aviso: '*Approximate price' };
+---
+
+<ul class="regalos">
+  {lista.map((p) => (
+    <li>
+      {p.imagen && <img src={p.variante?.s ?? p.imagen} alt={p.nombre} loading="lazy" decoding="async" />}
+      <div>
+        <h3>{p.nombre}</h3>
+        <p>{p.nota}</p>
+        <span class="regalo-precio">${p.precio.toFixed(2)} USD* <small>{t.aviso}</small></span>
+        <span class="regalo-acciones">
+          <a class="btn-amazon regalo-boton" href={p.amazon} target="_blank" rel="sponsored noopener noreferrer" data-producto={p.nombre} data-ubicacion="guia-regalos">{t.ver}</a>
+          <a class="regalo-ficha" href={p.ficha}>{t.ficha}</a>
+        </span>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .regalos { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
+  .regalos li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: center; margin: 0; padding: 16px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); }
+  .regalos img { width: 150px; height: 130px; object-fit: contain; padding: 8px; border-radius: var(--r-md); background: rgba(255, 255, 255, 0.06); }
+  .regalos h3 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.3; color: var(--text); }
+  .regalos p { margin: 0 0 10px; font-size: 0.95rem; }
+  .regalo-precio { display: block; font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+  .regalo-precio small { font-size: 0.72rem; font-weight: 400; color: var(--text-dim); }
+  .regalo-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 10px; }
+  .regalos .regalo-boton { padding: 9px 16px; border-radius: var(--r-sm); background: var(--amazon); color: #fff; font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+  .regalos .regalo-ficha { font-weight: 600; font-size: 0.9rem; }
+  @media (max-width: 560px) {
+    .regalos li { grid-template-columns: 1fr; }
+    .regalos img { width: 100%; height: 170px; }
+  }
+</style>

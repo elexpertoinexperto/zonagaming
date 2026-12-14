@@ -1,4 +1,5 @@
 ---
+import { tituloFicha } from '../../lib/titulos.mjs';
 import SiteLayout from '../../components/SiteLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ProductoDetalle from '../../components/ProductoDetalle.astro';
@@ -37,7 +38,7 @@ const breadcrumb = {
 };
 ---
 
-<SiteLayout title={`${producto.nombre} | Fuente de Poder para PC | Monckey Gamer`} description={metaDescription} robots="index, follow" schema={breadcrumb}>
+<SiteLayout title={tituloFicha(producto.nombre)} description={metaDescription} robots="index, follow" schema={breadcrumb}>
   <div class="producto-header">
     <Breadcrumb catKey="fuentes-de-poder" lang="es" current={producto.nombre} />
   </div>

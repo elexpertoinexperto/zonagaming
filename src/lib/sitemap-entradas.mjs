@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { construirFiltros, NOMBRES } from './filtros.mjs';
 import { analizar } from './analisis.mjs';
+import { ARMADOS } from '../data/armados.mjs';
 import { BLACK_FRIDAY, CATEGORIAS_BF } from '../data/black-friday.mjs';
 
 // Todo cuelga de la raíz del proyecto; tanto `astro build` como el hook se ejecutan desde ahí.
@@ -93,6 +94,13 @@ export function listarEntradas() {
 
   add('/blog/', 'blog', () => [archivo('src/pages/blog.astro'), archivo('src/data/blog-es.ts')], () => [archivo('src/pages/en/blog/index.astro'), archivo(EN_TS)]);
   add('/contacto/', 'pages', () => [archivo('src/pages/contacto/index.astro')], () => [archivo('src/pages/en/contacto/index.astro')]);
+  // Páginas propias: armados por presupuesto y «Mi computadora» (sus piezas salen del catálogo)
+  const piezasDe = (lang, pares) => datos(PRODUCTOS[lang], pares.map(([c, i]) => productos[lang][c].find((p) => p.id === i)));
+  const armado = (lang, pagina) => () => [archivo(pagina), archivo('src/components/ArmaTuPc.astro'), archivo('src/data/armados.mjs'), piezasDe(lang, ARMADOS.flatMap((a) => a.piezas))];
+  add('/arma-tu-pc/', 'pages', armado('es', 'src/pages/arma-tu-pc/index.astro'), armado('en', 'src/pages/en/build-your-pc/index.astro'));
+  const miPc = (lang, pagina) => () => [archivo(pagina), archivo('src/components/MiPc.astro'), piezasDe(lang, [['procesadores', 7], ['memoria-ram', 26]])];
+  add('/mi-computadora/', 'pages', miPc('es', 'src/pages/mi-computadora/index.astro'), miPc('en', 'src/pages/en/my-pc/index.astro'));
+
   add('/privacidad/', 'pages', () => [archivo('src/pages/privacidad/index.astro'), archivo('src/components/PoliticaPrivacidad.astro')], () => [archivo('src/pages/en/privacy/index.astro'), archivo('src/components/PoliticaPrivacidad.astro')]);
 
   for (const slug of blogSlugs) {

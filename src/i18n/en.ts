@@ -21,6 +21,8 @@ export const SLUG_EN: Record<string, string> = {
   'monitores': 'gaming-monitors',
   'recomendador': 'recommender',
   'privacidad': 'privacy',
+  'mi-computadora': 'my-pc',
+  'arma-tu-pc': 'build-your-pc',
   'comparar': 'compare',
 };
 
@@ -408,6 +410,14 @@ export const BLOG_EN = {
 };
 
 export const ARTICLES_EN = [
+  {
+    titulo: 'Christmas gifts for gamers 2026',
+    resumen: 'Ideas by budget, starting under $50: mice, headsets, keyboards, monitors and parts to upgrade their PC.',
+    href: '/en/blog/regalos-para-gamers-en-navidad/',
+    tag: 'Buying guides',
+    fecha: 'December 13, 2026',
+    tiempoLectura: '5 min',
+  },
   {
     titulo: 'Benefits of a wireless gaming headset',
     resumen: 'Freedom of movement, no perceptible latency and battery life for long sessions. Why gamers are switching to wireless in 2026.',

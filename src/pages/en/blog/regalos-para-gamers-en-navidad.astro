@@ -1,0 +1,94 @@
+---
+import BlogPost from '../../../components/BlogPost.astro';
+import RegaloLista from '../../../components/RegaloLista.astro';
+
+const title = 'Christmas gifts for gamers 2026';
+const description =
+  'Christmas gift ideas for gamers by budget: mice, headsets, keyboards, monitors and PC parts, starting under $50, with links to Amazon.';
+
+const fecha = 'December 13, 2026';
+const dateISO = '2026-12-13';
+const tiempoLectura = '5 min read';
+
+const secciones = [
+  { id: 'menos-de-50', label: 'Gifts under $50' },
+  { id: 'de-50-a-100', label: '$50 to $100' },
+  { id: 'de-100-a-200', label: '$100 to $200' },
+  { id: 'mejorar-pc', label: 'To upgrade their PC' },
+  { id: 'consejos', label: 'Before you buy' },
+  { id: 'conclusion', label: 'Which gift to pick?' },
+];
+---
+
+<BlogPost
+  lang="en"
+  title={title}
+  description={description}
+  fecha={fecha}
+  dateISO={dateISO}
+  tiempoLectura={tiempoLectura}
+  secciones={secciones}
+  tag="Buying guides"
+  h1="Christmas gifts for gamers 2026: ideas by budget"
+  cta={{"titulo":"Want to gift a whole PC?","texto":"Three builds with compatible parts for 1080p, 1440p and 4K.","boton":"Build your PC","href":"/en/build-your-pc/"}}
+>
+  <Fragment slot="lead">Buying a Christmas gift for a gamer is easier if you start from your budget and what they already use. Here are gift ideas for gamers, sorted by price and taken from our catalog.</Fragment>
+
+    <section id="menos-de-50">
+      <h2>Gifts for gamers under $50</h2>
+      <p>Peripherals you notice from day one without spending much. They make good Christmas presents because almost any PC takes them with no fuss.</p>
+      <RegaloLista lang="en" max={50} ideas={[
+        { cat: 'mouse', id: 24, nota: 'A wireless mouse for someone still playing with an office one.' },
+        { cat: 'mouse', id: 3, nota: 'Wired, with 11 programmable buttons and an ergonomic shape.' },
+        { cat: 'audifonos', id: 12, nota: 'A headset with a microphone to talk to the team, no setup drama.' },
+        { cat: 'teclados', id: 25, nota: 'No number pad, so there is more room to move the mouse.' },
+      ]} />
+    </section>
+
+    <section id="de-50-a-100">
+      <h2>$50 to $100: the gift they will notice</h2>
+      <p>This range already covers mechanical keyboards, high-end wireless mice and comfortable headsets for long sessions.</p>
+      <RegaloLista lang="en" min={50} max={100} ideas={[
+        { cat: 'teclados', id: 3, nota: 'Mechanical, wireless and compact 75%.' },
+        { cat: 'mouse', id: 10, nota: 'Lightweight wireless mouse made for shooters.' },
+        { cat: 'audifonos', id: 2, nota: 'Wired, comfortable ear pads and spatial audio.' },
+        { cat: 'audifonos', id: 17, nota: 'Wireless with lighting, for PC and console.' },
+      ]} />
+    </section>
+
+    <section id="de-100-a-200">
+      <h2>$100 to $200: the big present</h2>
+      <p>A higher refresh rate monitor changes the experience more than almost any accessory, as long as their graphics card can drive it.</p>
+      <RegaloLista lang="en" min={100} max={200} ideas={[
+        { cat: 'monitores', id: 2, nota: '24 inches at 240 Hz, for competitive players.' },
+        { cat: 'monitores', id: 12, nota: '27-inch curved QHD: sharper image for story games.' },
+        { cat: 'audifonos', id: 11, nota: 'SteelSeries wireless headset for the desk and beyond.' },
+        { cat: 'teclados', id: 21, nota: 'Magnetic switches with an adjustable actuation point.' },
+      ]} />
+    </section>
+
+    <section id="mejorar-pc">
+      <h2>To upgrade their PC</h2>
+      <p>If you know which computer they have, a part can be the best gift. Check compatibility before buying.</p>
+      <RegaloLista lang="en" ideas={[
+        { cat: 'refrigeracion-normal', id: 5, nota: 'Dual tower cooler so the processor runs cooler.' },
+        { cat: 'gabinetes-gamer', id: 5, nota: 'A case with good airflow and ARGB fans.' },
+        { cat: 'tarjetas-graficas', id: 2, nota: 'The biggest jump in games if their card is a few years old.' },
+      ]} />
+    </section>
+
+    <section id="consejos">
+      <h2>Before you buy a gamer gift</h2>
+      <ul>
+        <li><strong>Find out what they use:</strong> PC or console, wired or wireless, and how big their desk is.</li>
+        <li><strong>Check the delivery date on Amazon</strong> before paying: shipping can take longer in December, especially outside the United States.</li>
+        <li><strong>Look at the seller's return policy</strong> in case the gift is not what they expected.</li>
+        <li><strong>For PC parts, ask about the motherboard and power supply:</strong> everything else depends on them.</li>
+      </ul>
+    </section>
+
+    <section id="conclusion">
+      <h2>Which gift for gamers should you pick?</h2>
+      <p>If you do not know what they are missing, a mouse or a headset is the safe bet. If they already have good peripherals, a higher refresh rate monitor is something they notice every day. And if you know their PC, a graphics card or a better cooler is the gift they will remember.</p>
+    </section>
+</BlogPost>

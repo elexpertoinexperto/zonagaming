@@ -1,0 +1,154 @@
+---
+// «Mi computadora»: los componentes del equipo de Monckey Gamer, con enlace de afiliado. Solo se enlaza desde el pie.
+// Para cambiar o añadir piezas se edita la lista de abajo (teclado, mouse… cuando toque).
+import CategoryIcon from './CategoryIcon.astro';
+import { pieza, buscarEnAmazon } from '../lib/piezas.mjs';
+
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+
+const cpu = pieza('procesadores', 7, lang); // AMD Ryzen 7 5800X
+const ram = pieza('memoria-ram', 26, lang); // kit recomendado (ver nota)
+
+const componentes = [
+  {
+    clase: 'gpu', icono: 'gpu', rol: es ? 'Tarjeta gráfica' : 'Graphics card',
+    nombre: 'ZOTAC GeForce RTX 5060 Ti 16 GB',
+    texto: es ? 'La que mueve los juegos: 16 GB de memoria de video para jugar en 1440p sin quedarme corto.' : 'The one that runs the games: 16 GB of video memory to play at 1440p with room to spare.',
+    datos: es ? ['16 GB GDDR7', 'Bus de 128 bits', 'TDP 180 W'] : ['16 GB GDDR7', '128-bit bus', '180 W TDP'],
+    imagen: null, amazon: buscarEnAmazon('ZOTAC GeForce RTX 5060 Ti 16GB'), directo: false, ficha: null, precio: null, nota: null,
+  },
+  {
+    clase: 'cpu', icono: 'cpu', rol: es ? 'Procesador' : 'Processor',
+    nombre: cpu.nombre,
+    texto: es ? '8 núcleos y 16 hilos en socket AM4: sigue dando pelea para jugar y trabajar a la vez.' : '8 cores and 16 threads on socket AM4: still strong for gaming and multitasking.',
+    datos: es ? ['8 núcleos / 16 hilos', 'Hasta 4,7 GHz', 'Socket AM4'] : ['8 cores / 16 threads', 'Up to 4.7 GHz', 'Socket AM4'],
+    imagen: cpu.imagen, amazon: cpu.amazon, directo: true, ficha: cpu.ficha, precio: cpu.precio, nota: null,
+  },
+  {
+    clase: 'ram', icono: 'ram', rol: es ? 'Memoria RAM · 32 GB' : 'RAM · 32 GB',
+    nombre: ram.nombre,
+    texto: es ? 'El kit de 32 GB que recomiendo para acompañar al Ryzen 7 5800X.' : 'The 32 GB kit I recommend to pair with the Ryzen 7 5800X.',
+    datos: es ? ['32 GB (2 × 16 GB)', 'DDR4 3600 MHz', 'CL16'] : ['32 GB (2 × 16 GB)', 'DDR4 3600 MHz', 'CL16'],
+    imagen: ram.imagen, amazon: ram.amazon, directo: true, ficha: ram.ficha, precio: ram.precio,
+    nota: es
+      ? 'Ojo: este no es exactamente mi kit. Tengo 32 GB DDR4 en cuatro módulos, pero no sé cómo revisar la marca, así que te dejo uno bueno.'
+      : 'Note: this is not exactly my kit. I have 32 GB of DDR4 in four sticks, but I do not know how to check the brand, so here is a good one.',
+  },
+  {
+    clase: 'monitor', icono: 'monitor', rol: es ? 'Monitores · tengo 2' : 'Monitors · I have 2',
+    nombre: es ? 'Samsung Odyssey G5 G53F 27" (LS27FG53)' : 'Samsung Odyssey G5 G53F 27" (LS27FG53)',
+    texto: es ? 'Dos pantallas iguales: el juego en una y todo lo demás en la otra.' : 'Two identical screens: the game on one and everything else on the other.',
+    datos: es ? ['27" QHD (2560 × 1440)', '200 Hz', '1 ms (MPRT)', 'IPS', 'FreeSync Premium'] : ['27" QHD (2560 × 1440)', '200 Hz', '1 ms (MPRT)', 'IPS', 'FreeSync Premium'],
+    imagen: '/imagenes/mi-pc/samsung-odyssey-g5-g53f.webp', amazon: buscarEnAmazon('Samsung Odyssey G5 G53F 27 LS27FG53'), directo: false, ficha: null, precio: null, nota: null,
+  },
+];
+
+const t = es
+  ? { chip: 'Mi setup', h1: 'Mi computadora', sub: 'Estos son los componentes de mi PC gamer. Si quieres armar algo parecido, aquí tienes cada pieza.',
+      ver: 'Ver en Amazon', buscar: 'Buscar en Amazon', ficha: 'Ver ficha', nota: '*Precio aproximado: verifica el precio según tu ubicación',
+      afiliado: 'Enlaces de afiliado: si compras desde aquí gano una comisión, sin costo extra para ti.', pronto: 'Pronto añado teclado, mouse, audífonos y lo demás.',
+      armar: '¿Quieres armar la tuya?', armarBoton: 'Ver armados por presupuesto', armarHref: '/arma-tu-pc/' }
+  : { chip: 'My setup', h1: 'My PC', sub: 'These are the components of my gaming PC. If you want to build something similar, here is every part.',
+      ver: 'View on Amazon', buscar: 'Search on Amazon', ficha: 'Details', nota: '*Approximate price: check the price for your location',
+      afiliado: 'Affiliate links: if you buy from here I earn a commission, at no extra cost to you.', pronto: 'Keyboard, mouse, headset and the rest are coming soon.',
+      armar: 'Want to build yours?', armarBoton: 'See builds by budget', armarHref: '/en/build-your-pc/' };
+const resumen = ['RTX 5060 Ti 16 GB', 'Ryzen 7 5800X', '32 GB DDR4', '2 × 27" 200 Hz'];
+---
+
+<section class="mipc">
+  <div class="mipc-hero">
+    <span class="mipc-chip">{t.chip}</span>
+    <h1>{t.h1}</h1>
+    <p>{t.sub}</p>
+    <ul class="mipc-resumen">{resumen.map((x) => <li>{x}</li>)}</ul>
+    <p class="mipc-afiliado">{t.afiliado}</p>
+  </div>
+
+  <div class="mipc-grid">
+    {componentes.map((c) => (
+      <article class={`mipc-card mipc-${c.clase}`}>
+        <div class="mipc-visual">
+          {c.imagen
+            ? <img src={c.imagen} alt={`${c.rol}: ${c.nombre}`} loading={c.clase === 'gpu' || c.clase === 'cpu' ? 'eager' : 'lazy'} decoding="async" />
+            : <span class="mipc-icono" aria-hidden="true"><CategoryIcon name={c.icono} /></span>}
+        </div>
+        <div class="mipc-info">
+          <span class="mipc-rol">{c.rol}</span>
+          <h2>{c.nombre}</h2>
+          <p>{c.texto}</p>
+          <ul class="mipc-datos">{c.datos.map((d) => <li>{d}</li>)}</ul>
+          {c.nota && <p class="mipc-nota">{c.nota}</p>}
+          {c.precio && <p class="mipc-precio">${c.precio.toFixed(2)} USD*<small>{t.nota}</small></p>}
+          <div class="mipc-acciones">
+            <a class="btn-amazon mipc-boton" href={c.amazon} target="_blank" rel="sponsored noopener noreferrer" data-producto={c.nombre} data-ubicacion="mi-computadora">{c.directo ? t.ver : t.buscar}</a>
+            {c.ficha && <a class="mipc-ficha" href={c.ficha}>{t.ficha}</a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="mipc-pronto">{t.pronto}</p>
+
+  <div class="mipc-cierre">
+    <h2>{t.armar}</h2>
+    <a class="btn" href={t.armarHref}>{t.armarBoton}</a>
+  </div>
+</section>
+
+<style>
+  .mipc { max-width: 1160px; margin: 0 auto; }
+  .mipc-hero { position: relative; text-align: center; padding: 64px 0 40px; }
+  .mipc-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 10% auto;
+    height: 260px;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(0, 255, 225, 0.16), transparent);
+    filter: blur(10px);
+  }
+  .mipc-chip { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(124, 255, 203, 0.3); color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .mipc-hero h1 { margin: 16px 0 10px; font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; letter-spacing: -0.04em; color: var(--text); }
+  .mipc-hero > p { margin: 0 auto; max-width: 52ch; color: var(--text-muted); line-height: 1.7; }
+  .mipc-resumen { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .mipc-resumen li { padding: 10px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 0.9rem; }
+  .mipc-hero .mipc-afiliado { margin-top: 18px; font-size: 0.82rem; color: var(--text-dim); }
+
+  .mipc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .mipc-card { display: flex; flex-direction: column; border-radius: var(--r-lg); border: 1px solid var(--line); background: linear-gradient(160deg, rgba(124, 255, 203, 0.07), rgba(255, 255, 255, 0.02) 45%); overflow: hidden; transition: border-color 0.25s var(--ease), transform 0.25s var(--ease); }
+  .mipc-card:hover { border-color: var(--accent-line); transform: translateY(-3px); }
+  .mipc-gpu, .mipc-monitor { grid-column: 1 / -1; flex-direction: row; }
+  .mipc-visual { display: flex; align-items: center; justify-content: center; min-height: 240px; padding: 24px; background: radial-gradient(closest-side, rgba(0, 255, 225, 0.14), transparent); }
+  .mipc-gpu .mipc-visual, .mipc-monitor .mipc-visual { flex: 1.1; }
+  .mipc-visual img { max-width: 100%; max-height: 300px; object-fit: contain; border-radius: var(--r-md); }
+  .mipc-icono { display: flex; align-items: center; justify-content: center; width: 150px; height: 150px; border-radius: 36px; border: 1px solid rgba(124, 255, 203, 0.35); color: var(--accent); box-shadow: 0 0 60px -12px rgba(0, 255, 225, 0.55), inset 0 0 30px -14px rgba(0, 255, 225, 0.7); }
+  .mipc-icono :global(svg) { width: 72px; height: 72px; }
+  .mipc-info { flex: 1; padding: 26px 28px 30px; }
+  .mipc-rol { color: var(--accent); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .mipc-info h2 { margin: 8px 0 10px; font-size: 1.45rem; line-height: 1.2; color: var(--text); }
+  .mipc-info p { margin: 0; color: var(--text-muted); line-height: 1.65; }
+  .mipc-datos { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .mipc-datos li { padding: 6px 12px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line); color: var(--text); font-size: 0.82rem; }
+  .mipc-info .mipc-nota { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--amazon); background: rgba(255, 153, 0, 0.08); border-radius: var(--r-sm); font-size: 0.86rem; color: var(--text); }
+  .mipc-info .mipc-precio { margin-top: 16px; font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+  .mipc-precio small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--text-dim); }
+  .mipc-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+  .mipc-boton { display: inline-block; padding: 12px 22px; border-radius: var(--r-md); background: var(--amazon); color: #fff; font-weight: 600; text-decoration: none; }
+  .mipc-boton:hover { filter: brightness(1.1); }
+  .mipc-ficha { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .mipc-pronto { text-align: center; margin: 28px 0 0; color: var(--text-dim); }
+  .mipc-cierre { margin-top: 48px; padding: 34px 24px; text-align: center; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); }
+  .mipc-cierre h2 { margin: 0 0 16px; color: var(--text); }
+
+  @media (max-width: 760px) {
+    .mipc-hero { padding: 40px 0 28px; }
+    .mipc-grid { grid-template-columns: 1fr; }
+    .mipc-gpu, .mipc-monitor { flex-direction: column; }
+    .mipc-visual { min-height: 190px; }
+    .mipc-info { padding: 20px; }
+    .mipc-boton { width: 100%; text-align: center; }
+  }
+</style>

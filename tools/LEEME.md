@@ -128,7 +128,10 @@ Todo se ejecuta desde la raíz del proyecto (`D:\Proyecto Astro\zona-gaming`).
 - **Aviso de afiliado de Amazon** en el pie de TODAS las páginas (`Footer.astro`, incluye la frase oficial «As an Amazon Associate I earn from qualifying purchases») y junto a los botones de compra
   (`ProductCard.astro` «Enlace de afiliado», `ProductoDetalle.astro`). Todo enlace a Amazon lleva `rel="sponsored noopener noreferrer"` y la etiqueta `mockeygamer-20`.
 - **Privacidad** (`/privacidad/` y `/en/privacy/`, `PoliticaPrivacidad.astro`): describe lo que la web usa de verdad (GA4 y Clarity por GTM, Cloudflare, Google Fonts, portadas de Steam). Si se añade o quita una
-  herramienta, actualizar el texto y la fecha. Pendiente: banner de consentimiento (la analítica se carga sin pedir permiso).
+  herramienta, actualizar el texto y la fecha.
+- **Cookies** (13-dic-2026): `Gtm.astro` es el único sitio que carga Google Tag Manager, con Consent Mode v2; sin permiso GA4 no escribe cookies y Clarity se bloquea (`gtm.blocklist`). El aviso y el enlace «Preferencias de cookies» son de `AvisoCookies.astro`. Comprobado en el navegador.
+- **Medir clics a Amazon**: todo enlace de afiliado lleva la clase `btn-amazon` y al pulsarlo se manda a `dataLayer` el evento `amazon_click` (`amazon_producto`, `amazon_ubicacion`: tarjeta, ficha, mi-computadora, arma-tu-pc-…, guia-regalos; `amazon_url`). `node tools/auditar-afiliados.mjs` lo comprueba tras compilar.
+- **Páginas propias**: `/mi-computadora/` (solo pie; piezas en `MiPc.astro`), `/arma-tu-pc/` (menú; `src/data/armados.mjs`, comprobar con `node tools/probar-armados.mjs`), guía de Navidad `/blog/regalos-para-gamers-en-navidad/` (`RegaloLista.astro` falla el build si un precio se sale de su tramo).
 - **No afirmar lo que no se comprueba**: nada de «más vendidos», «stock validado», «garantía/devoluciones», «envío Amazon», «opiniones» ni «precio actualizado». Los precios son aproximados (asterisco + aviso).
 
 ## Idioma de las páginas (`src/lib/idioma.mjs`)

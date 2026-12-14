@@ -1,0 +1,26 @@
+---
+// Google Tag Manager con consentimiento previo (Consent Mode v2). ÚNICO sitio donde se carga GTM: lo usan SiteLayout y las dos portadas.
+//   · Sin permiso (por defecto): Google Analytics no escribe cookies y las etiquetas de terceros del contenedor (Microsoft Clarity) se
+//     bloquean con gtm.blocklist.
+//   · Con permiso (botón «Aceptar» de AvisoCookies.astro, guardado en este navegador): todo carga como siempre.
+// No hay iframe <noscript>: sin JavaScript no se puede pedir permiso, así que no se mide.
+---
+
+<!-- Google Tag Manager -->
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  (function () {
+    var permiso = null;
+    try { permiso = localStorage.getItem('mg-cookies'); } catch (e) {}
+    var si = permiso === 'si';
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: si ? 'granted' : 'denied' });
+    if (!si) window.dataLayer.push({ 'gtm.blocklist': ['sandboxedScripts', 'nonGoogleScripts', 'nonGooglePixels', 'nonGoogleIframes', 'customScripts', 'customPixels', 'html'] });
+  })();
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+    j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-5C73Q4ZW');
+</script>
+<!-- End Google Tag Manager -->

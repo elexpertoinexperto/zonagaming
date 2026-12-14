@@ -184,6 +184,9 @@ const schema = {
     margin: 0 auto;
   }
 
+  /* El brillo de la cabecera sobresale a los lados: se recorta para que la página no se salga de la pantalla (clip no rompe lo «sticky») */
+  .page-article { overflow-x: clip; }
+
   .post .breadcrumb { margin: 28px 0 0; flex-wrap: nowrap; }
   .post .breadcrumb li { flex: none; }
   .post .breadcrumb .breadcrumb-actual { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,4 +1,5 @@
 ---
+import { tituloFicha } from '../../../lib/titulos.mjs';
 import SiteLayout from '../../../components/SiteLayout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import ProductoDetalle from '../../../components/ProductoDetalle.astro';
@@ -30,7 +31,7 @@ if (!producto) {
 const metaDescription = `${nombreCortoUnico(producto, productosCategoria, 58)} at Monckey Gamer. Specs, approximate price and Amazon link.`;
 ---
 
-<SiteLayout title={`${producto.nombre} | Monckey Gamer`} description={metaDescription} robots="index, follow">
+<SiteLayout title={tituloFicha(producto.nombre)} description={metaDescription} robots="index, follow">
   <div class="producto-header">
     <Breadcrumb catKey="mouse" lang="en" current={producto.nombre} />
   </div>

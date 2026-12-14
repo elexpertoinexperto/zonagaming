@@ -1,5 +1,5 @@
 // Uso:  npm run build && node tools/probar-blog.mjs
-// Comprueba sobre dist/ los 19 artículos del blog en español y los 19 en inglés (más los dos índices):
+// Comprueba sobre dist/ todos los artículos del blog en español y en inglés (más los dos índices):
 //  - plantilla nueva: un solo H1, migas de pan, índice con anclas que existen, JSON-LD (Article + BreadcrumbList) válido;
 //  - TODOS los enlaces internos (a fichas, categorías y subcategorías) apuntan a páginas que existen;
 //  - los bloques de compra (PostBuy) llevan a subcategorías reales, en el idioma de la página;
@@ -73,7 +73,7 @@ for (const { slug } of es) {
 for (const ruta of ['/blog/', '/en/blog/']) {
   const h = fs.readFileSync(`dist${ruta}index.html`, 'utf8');
   const tarjetas = (h.match(/class="blog-card"/g) || []).length + (h.includes('class="blog-destacado"') ? 1 : 0);
-  if (tarjetas !== 19) err(`${ruta}: muestra ${tarjetas} artículos, esperados 19`);
+  if (tarjetas !== es.length) err(`${ruta}: muestra ${tarjetas} artículos, esperados ${es.length}`);
   for (const m of h.matchAll(/class="blog-(?:card|destacado)"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*class="blog-(?:card|destacado)"/g)) {
     const u = m[1] ?? m[2];
     if (!paginas.has(u)) err(`${ruta}: la tarjeta apunta a una página que no existe → ${u}`);

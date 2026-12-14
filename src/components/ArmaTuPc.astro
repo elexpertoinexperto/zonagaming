@@ -1,0 +1,164 @@
+---
+// «Arma tu PC»: tres configuraciones por presupuesto (src/data/armados.mjs). Los totales se calculan con los precios del catálogo.
+import CategoryIcon from './CategoryIcon.astro';
+import { ARMADOS } from '../data/armados.mjs';
+import { pieza, buscarEnAmazon } from '../lib/piezas.mjs';
+
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+const L = es ? 'es' : 'en';
+
+const ROL: Record<string, { es: string; en: string; icono: string }> = {
+  'tarjetas-graficas': { es: 'Tarjeta gráfica', en: 'Graphics card', icono: 'gpu' },
+  procesadores: { es: 'Procesador', en: 'Processor', icono: 'cpu' },
+  'refrigeracion-normal': { es: 'Disipador', en: 'CPU cooler', icono: 'fan' },
+  'memoria-ram': { es: 'Memoria RAM', en: 'RAM', icono: 'ram' },
+  ssd: { es: 'Almacenamiento', en: 'Storage', icono: 'ssd' },
+  'fuentes-de-poder': { es: 'Fuente de poder', en: 'Power supply', icono: 'psu' },
+  'gabinetes-gamer': { es: 'Gabinete', en: 'Case', icono: 'box' },
+};
+
+const armados = ARMADOS.map((a) => {
+  const piezas = a.piezas.map(([cat, id]) => ({ ...pieza(cat as string, id as number, lang), rol: ROL[cat as string][L], icono: ROL[cat as string].icono }));
+  return { ...a, piezas, total: piezas.reduce((s, p) => s + p.precio, 0) };
+});
+const dinero = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+
+const t = es
+  ? { chip: 'Guía de armado', h1: 'Arma tu PC gamer según tu presupuesto', sub: 'Tres configuraciones con piezas compatibles entre sí. Elige la tuya y compra cada parte en Amazon.',
+      total: 'Total aproximado', sinPlaca: 'sin tarjeta madre', ver: 'Ver en Amazon', buscar: 'Buscar en Amazon', placa: 'Tarjeta madre', placaNota: 'No está en nuestro catálogo: busca una con chipset',
+      nota: '*Precios aproximados: verifica el precio según tu ubicación. No incluye sistema operativo, monitor ni periféricos.',
+      afiliado: 'Enlaces de afiliado: si compras desde aquí ganamos una comisión, sin costo extra para ti.',
+      consejos: 'Antes de comprar', lista: ['Revisa que la tarjeta madre tenga el mismo socket del procesador (AM4 o AM5).', 'Confirma que la gráfica y el disipador caben en el gabinete.', 'Actualiza la BIOS de la tarjeta madre si tu procesador es más nuevo que ella.'],
+      mia: '¿Quieres ver la mía?', miaBoton: 'Mi computadora', miaHref: '/mi-computadora/', reco: '¿Buscas piezas para un juego concreto?', recoBoton: 'Usar el recomendador', recoHref: '/recomendador/' }
+  : { chip: 'Build guide', h1: 'Build your gaming PC on a budget', sub: 'Three builds with compatible parts. Pick yours and buy each part on Amazon.',
+      total: 'Approximate total', sinPlaca: 'motherboard not included', ver: 'View on Amazon', buscar: 'Search on Amazon', placa: 'Motherboard', placaNota: 'Not in our catalog: look for one with chipset',
+      nota: '*Approximate prices: check the price for your location. Operating system, monitor and peripherals not included.',
+      afiliado: 'Affiliate links: if you buy from here we earn a commission, at no extra cost to you.',
+      consejos: 'Before you buy', lista: ['Check that the motherboard has the same socket as the processor (AM4 or AM5).', 'Confirm the graphics card and cooler fit inside the case.', 'Update the motherboard BIOS if your processor is newer than the board.'],
+      mia: 'Want to see mine?', miaBoton: 'My PC', miaHref: '/en/my-pc/', reco: 'Looking for parts for a specific game?', recoBoton: 'Try the recommender', recoHref: '/en/recommender/' };
+---
+
+<section class="arma">
+  <div class="arma-hero">
+    <span class="arma-chip">{t.chip}</span>
+    <h1>{t.h1}</h1>
+    <p>{t.sub}</p>
+    <nav class="arma-niveles" aria-label={t.h1}>
+      {armados.map((a) => (
+        <a href={`#${a.id}`}>
+          <strong>{a.nombre[L]}</strong>
+          <span>{dinero(a.total)} USD*</span>
+          <small>{a.para[L]}</small>
+        </a>
+      ))}
+    </nav>
+    <p class="arma-afiliado">{t.afiliado}</p>
+  </div>
+
+  {armados.map((a) => (
+    <article class="arma-bloque" id={a.id}>
+      <div class="arma-cabecera">
+        <div>
+          <h2>{a.nombre[L]}: {a.para[L].toLowerCase()}</h2>
+          <p>{a.texto[L]}</p>
+        </div>
+        <div class="arma-total">
+          <span>{t.total}</span>
+          <strong>{dinero(a.total)} USD*</strong>
+          <small>{t.sinPlaca}</small>
+        </div>
+      </div>
+
+      <ul class="arma-piezas">
+        {a.piezas.map((p) => (
+          <li>
+            <div class="arma-foto">
+              {p.imagen
+                ? <img src={p.variante?.s ?? p.imagen} alt={`${p.rol}: ${p.nombre}`} loading="lazy" decoding="async" />
+                : <span class="arma-icono" aria-hidden="true"><CategoryIcon name={p.icono} /></span>}
+            </div>
+            <div class="arma-datos">
+              <span class="arma-rol">{p.rol}</span>
+              <a class="arma-nombre" href={p.ficha}>{p.nombre}</a>
+              <span class="arma-precio">${p.precio.toFixed(2)} USD*</span>
+            </div>
+            <a class="btn-amazon arma-boton" href={p.amazon} target="_blank" rel="sponsored noopener noreferrer" data-producto={p.nombre} data-ubicacion={`arma-tu-pc-${a.id}`}>{t.ver}</a>
+          </li>
+        ))}
+        <li class="arma-placa">
+          <div class="arma-foto"><span class="arma-icono" aria-hidden="true"><CategoryIcon name="cpu" /></span></div>
+          <div class="arma-datos">
+            <span class="arma-rol">{t.placa}</span>
+            <span class="arma-nombre">{t.placaNota} {a.placa.chipset}</span>
+          </div>
+          <a class="btn-amazon arma-boton" href={buscarEnAmazon(a.placa.busqueda)} target="_blank" rel="sponsored noopener noreferrer" data-producto={a.placa.busqueda} data-ubicacion={`arma-tu-pc-${a.id}`}>{t.buscar}</a>
+        </li>
+      </ul>
+    </article>
+  ))}
+
+  <p class="arma-nota">{t.nota}</p>
+
+  <div class="arma-consejos">
+    <h2>{t.consejos}</h2>
+    <ul>{t.lista.map((x) => <li>{x}</li>)}</ul>
+  </div>
+
+  <div class="arma-cierre">
+    <div><p>{t.mia}</p><a class="btn" href={t.miaHref}>{t.miaBoton}</a></div>
+    <div><p>{t.reco}</p><a class="btn" href={t.recoHref}>{t.recoBoton}</a></div>
+  </div>
+</section>
+
+<style>
+  .arma { max-width: 1060px; margin: 0 auto; }
+  .arma-hero { text-align: center; padding: 56px 0 36px; }
+  .arma-chip { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(124, 255, 203, 0.3); color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .arma-hero h1 { margin: 16px auto 12px; max-width: 18ch; font-size: clamp(2rem, 5.4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--text); }
+  .arma-hero > p { margin: 0 auto; max-width: 56ch; color: var(--text-muted); line-height: 1.7; }
+  .arma-niveles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+  .arma-niveles a { display: grid; gap: 4px; padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); text-decoration: none; transition: border-color 0.2s var(--ease), transform 0.2s var(--ease); }
+  .arma-niveles a:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .arma-niveles strong { color: var(--text); font-size: 1.05rem; }
+  .arma-niveles span { color: var(--accent); font-size: 1.5rem; font-weight: 700; }
+  .arma-niveles small { color: var(--text-dim); }
+  .arma-hero .arma-afiliado { margin-top: 18px; font-size: 0.82rem; color: var(--text-dim); }
+
+  .arma-bloque { margin-top: 44px; scroll-margin-top: 96px; }
+  .arma-cabecera { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .arma-cabecera h2 { margin: 0 0 6px; color: var(--text); font-size: 1.6rem; }
+  .arma-cabecera p { margin: 0; max-width: 58ch; color: var(--text-muted); line-height: 1.6; }
+  .arma-total { display: grid; text-align: right; }
+  .arma-total span, .arma-total small { color: var(--text-dim); font-size: 0.8rem; }
+  .arma-total strong { color: var(--accent); font-size: 1.9rem; letter-spacing: -0.02em; }
+  .arma-piezas { list-style: none; margin: 0; padding: 0; border-radius: var(--r-lg); border: 1px solid var(--line); overflow: hidden; }
+  .arma-piezas li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 14px 18px; border-top: 1px solid var(--line); }
+  .arma-piezas li:first-child { border-top: 0; }
+  .arma-foto { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; border-radius: var(--r-sm); background: rgba(255, 255, 255, 0.05); overflow: hidden; }
+  .arma-foto img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+  .arma-icono { color: var(--accent); display: flex; }
+  .arma-icono :global(svg) { width: 32px; height: 32px; }
+  .arma-datos { display: grid; gap: 2px; min-width: 0; }
+  .arma-rol { color: var(--accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .arma-nombre { color: var(--text); font-weight: 600; text-decoration: none; line-height: 1.35; }
+  a.arma-nombre:hover { color: var(--accent); }
+  .arma-precio { color: var(--text-muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .arma-boton { padding: 10px 16px; border-radius: var(--r-sm); background: var(--amazon); color: #fff; font-size: 0.86rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .arma-boton:hover { filter: brightness(1.1); }
+  .arma-nota { margin: 16px 0 0; color: var(--text-dim); font-size: 0.82rem; }
+  .arma-consejos { margin-top: 40px; color: var(--text-muted); line-height: 1.7; }
+  .arma-consejos h2 { color: var(--text); }
+  .arma-cierre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 32px; }
+  .arma-cierre div { padding: 24px; text-align: center; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); }
+  .arma-cierre p { margin: 0 0 12px; color: var(--text); font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .arma-niveles, .arma-cierre { grid-template-columns: 1fr; }
+    .arma-total { text-align: left; }
+    .arma-piezas li { grid-template-columns: 60px minmax(0, 1fr); padding: 14px; }
+    .arma-foto { width: 60px; height: 60px; }
+    .arma-boton { grid-column: 1 / -1; text-align: center; }
+  }
+</style>

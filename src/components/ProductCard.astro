@@ -63,7 +63,7 @@ const altImagen = altProducto(claveDeRuta(hrefFicha), product.name, hrefFicha.st
           <a class="btn btn-small" href={product.detailHref}>{tDetails}</a>
         )}
         {product.amazonHref && (
-          <a class="btn btn-small btn-amazon" href={product.amazonHref} target="_blank" rel="sponsored noopener noreferrer">{tAmazon}</a>
+          <a class="btn btn-small btn-amazon" data-producto={product.name} data-ubicacion="tarjeta" href={product.amazonHref} target="_blank" rel="sponsored noopener noreferrer">{tAmazon}</a>
         )}
       </div>
       {product.amazonHref && <small class="afiliado-nota">{tAfiliado}</small>}

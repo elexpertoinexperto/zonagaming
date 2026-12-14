@@ -1,0 +1,94 @@
+---
+import BlogPost from '../../components/BlogPost.astro';
+import RegaloLista from '../../components/RegaloLista.astro';
+
+const title = 'Regalos para gamers en Navidad 2026';
+const description =
+  'Ideas de regalos para gamers en Navidad por presupuesto: mouse, audífonos, teclados, monitores y piezas de PC, desde menos de 50 dólares, con enlaces a Amazon.';
+
+const fecha = '13 de diciembre de 2026';
+const dateISO = '2026-12-13';
+const tiempoLectura = '5 min de lectura';
+
+const secciones = [
+  { id: 'menos-de-50', label: 'Regalos de menos de 50 USD' },
+  { id: 'de-50-a-100', label: 'De 50 a 100 USD' },
+  { id: 'de-100-a-200', label: 'De 100 a 200 USD' },
+  { id: 'mejorar-pc', label: 'Para mejorar su PC' },
+  { id: 'consejos', label: 'Antes de comprar' },
+  { id: 'conclusion', label: '¿Qué regalo elegir?' },
+];
+---
+
+<BlogPost
+  lang="es"
+  title={title}
+  description={description}
+  fecha={fecha}
+  dateISO={dateISO}
+  tiempoLectura={tiempoLectura}
+  secciones={secciones}
+  tag="Guías de compra"
+  h1="Regalos para gamers en Navidad 2026: ideas por presupuesto"
+  cta={{"titulo":"¿Quieres regalar un PC completo?","texto":"Tres armados con piezas compatibles para 1080p, 1440p y 4K.","boton":"Arma tu PC","href":"/arma-tu-pc/"}}
+>
+  <Fragment slot="lead">Regalar a un gamer en Navidad es más fácil si partes de tu presupuesto y de lo que ya usa. Estas son ideas de regalos para gamers, ordenadas por precio y tomadas de nuestro catálogo.</Fragment>
+
+    <section id="menos-de-50">
+      <h2>Regalos para gamers de menos de 50 USD</h2>
+      <p>Periféricos que se notan desde el primer día, sin gastar demasiado. Funcionan bien como regalo de Navidad porque casi todos los PC los aceptan sin instalar nada raro.</p>
+      <RegaloLista lang="es" max={50} ideas={[
+        { cat: 'mouse', id: 24, nota: 'Un mouse inalámbrico para quien todavía juega con el de oficina.' },
+        { cat: 'mouse', id: 3, nota: 'Cableado, con 11 botones programables y forma ergonómica.' },
+        { cat: 'audifonos', id: 12, nota: 'Audífonos con micrófono para hablar con el equipo sin complicarse.' },
+        { cat: 'teclados', id: 25, nota: 'Formato sin teclado numérico: deja más espacio para mover el mouse.' },
+      ]} />
+    </section>
+
+    <section id="de-50-a-100">
+      <h2>De 50 a 100 USD: el regalo que sí se nota</h2>
+      <p>En este rango ya entran teclados mecánicos, mouse inalámbricos de gama alta y audífonos cómodos para sesiones largas.</p>
+      <RegaloLista lang="es" min={50} max={100} ideas={[
+        { cat: 'teclados', id: 3, nota: 'Mecánico, inalámbrico y compacto al 75 %.' },
+        { cat: 'mouse', id: 10, nota: 'Inalámbrico y ligero, pensado para shooters.' },
+        { cat: 'audifonos', id: 2, nota: 'Con cable, almohadillas cómodas y sonido espacial.' },
+        { cat: 'audifonos', id: 17, nota: 'Inalámbricos y con iluminación, para PC y consola.' },
+      ]} />
+    </section>
+
+    <section id="de-100-a-200">
+      <h2>De 100 a 200 USD: el regalo grande</h2>
+      <p>Un monitor con más hercios cambia más la experiencia que casi cualquier accesorio, siempre que su gráfica pueda aprovecharlo.</p>
+      <RegaloLista lang="es" min={100} max={200} ideas={[
+        { cat: 'monitores', id: 2, nota: '24 pulgadas a 240 Hz, para quien juega competitivo.' },
+        { cat: 'monitores', id: 12, nota: '27 pulgadas QHD curvo: más nitidez para juegos de historia.' },
+        { cat: 'audifonos', id: 11, nota: 'Inalámbricos de SteelSeries para jugar y salir del escritorio.' },
+        { cat: 'teclados', id: 21, nota: 'Switches magnéticos con punto de activación ajustable.' },
+      ]} />
+    </section>
+
+    <section id="mejorar-pc">
+      <h2>Para mejorar su PC</h2>
+      <p>Si sabes qué computador tiene, una pieza puede ser el mejor regalo. Antes de comprar confirma que sea compatible.</p>
+      <RegaloLista lang="es" ideas={[
+        { cat: 'refrigeracion-normal', id: 5, nota: 'Disipador de doble torre para que el procesador trabaje más fresco.' },
+        { cat: 'gabinetes-gamer', id: 5, nota: 'Gabinete con buen flujo de aire y ventiladores ARGB.' },
+        { cat: 'tarjetas-graficas', id: 2, nota: 'El salto más grande en juegos si su gráfica ya tiene varios años.' },
+      ]} />
+    </section>
+
+    <section id="consejos">
+      <h2>Antes de comprar un regalo gamer</h2>
+      <ul>
+        <li><strong>Averigua qué usa:</strong> PC o consola, con cable o inalámbrico, y el tamaño de su escritorio.</li>
+        <li><strong>Revisa la fecha de entrega en Amazon</strong> antes de pagar: en diciembre los envíos pueden tardar más, sobre todo fuera de Estados Unidos.</li>
+        <li><strong>Mira la política de devolución</strong> del vendedor por si el regalo no era el que esperaba.</li>
+        <li><strong>En piezas de PC, pregunta la placa base y la fuente:</strong> de ellas depende que lo demás funcione.</li>
+      </ul>
+    </section>
+
+    <section id="conclusion">
+      <h2>¿Qué regalo para gamers elegir?</h2>
+      <p>Si no sabes qué le falta, un mouse o unos audífonos son la apuesta segura. Si ya tiene buenos periféricos, un monitor de más hercios se nota todos los días. Y si conoces su PC, una gráfica o un mejor disipador es el regalo que más va a recordar.</p>
+    </section>
+</BlogPost>

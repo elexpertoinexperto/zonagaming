@@ -18,13 +18,12 @@ const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
 const lista = (items, lang) =>
   items.length === 1 ? items[0] : items.slice(0, -1).join(', ') + (lang === 'es' ? ' o ' : ' or ') + items[items.length - 1];
 
-// «H1 + al mejor precio | Monckey Gamer», recortando lo que sobre para no pasar del límite
+// «H1 | Monckey Gamer», recortando lo que sobre para no pasar del límite
 export function tituloPagina(h1, catKey, lang) {
   const gaming = CON_GAMING.has(catKey);
   const extra = !gaming ? '' : lang === 'es' ? (/gamer|gaming/i.test(h1) ? '' : ' Gamer') : (/gaming/i.test(h1) ? '' : ' for Gaming');
-  // («Best Graphics Card for $200 at the Best Price» repetía «best»: si el H1 ya dice «best/mejor», no se añade la cola)
-  const cola = /^(best|mejor)/i.test(h1) ? '' : lang === 'es' ? ' al Mejor Precio' : ' at the Best Price';
-  for (const t of [h1 + extra + cola, h1 + extra, h1]) {
+  // Sin colas de «al Mejor Precio»: no se puede comprobar y alargaba el título
+  for (const t of [h1 + extra, h1]) {
     const s = `${t} | ${MARCA}`;
     if (s.length <= LIMITE_TITLE) return s;
   }
