@@ -23,6 +23,7 @@ export const SLUG_EN: Record<string, string> = {
   'privacidad': 'privacy',
   'mi-computadora': 'my-pc',
   'arma-tu-pc': 'build-your-pc',
+  'accesorios-gamer-baratos': 'cheap-gaming-accessories',
   'comparar': 'compare',
 };
 

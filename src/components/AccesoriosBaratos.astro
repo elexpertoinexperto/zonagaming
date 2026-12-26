@@ -1,0 +1,140 @@
+---
+// «Accesorios gamer baratos»: lo del catálogo por debajo de TOPE dólares (sale solo) + accesorios de src/data/accesorios.mjs.
+import CategoryIcon from './CategoryIcon.astro';
+import ProductCard from './ProductCard.astro';
+import productosEs from '../data/productos.json';
+import productosEn from '../data/productos-en.json';
+import { ACCESORIOS, GRUPOS_ACCESORIOS, GRUPOS_CATALOGO, TOPE } from '../data/accesorios.mjs';
+import { buscarEnAmazon, TAG } from '../lib/piezas.mjs';
+import { conImagenPrimero } from '../lib/orden.mjs';
+import { SLUG_EN } from '../i18n/en';
+
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang !== 'en';
+const L = es ? 'es' : 'en';
+const productos = (es ? productosEs : productosEn) as unknown as Record<string, any[]>;
+const texto = (v: any) => (typeof v === 'string' ? v : v[L]);
+
+const catalogo = GRUPOS_CATALOGO.map((g) => ({
+  id: g.id,
+  titulo: g[L],
+  // Lo que Amazon no vende ahora (sinOferta, ver src/lib/amazon) no se propone aquí
+  items: conImagenPrimero(g.cats.flatMap((cat) => productos[cat]
+    .filter((p) => p.precio < TOPE && !p.sinOferta)
+    .map((p) => ({ ...p, href: es ? `/${cat}/${p.slug}-${p.id}/` : `/en/${SLUG_EN[cat]}/${p.slug}-${p.id}/` })))
+    .sort((a, b) => a.precio - b.precio)),
+})).filter((g) => g.items.length);
+
+const extras = Object.entries(GRUPOS_ACCESORIOS).map(([id, titulo]) => ({
+  id, titulo: (titulo as any)[L], items: ACCESORIOS.filter((a) => a.grupo === id),
+}));
+
+const t = es
+  ? { chip: 'Setup económico', h1: 'Accesorios gamer baratos', sub: 'Mouse, audífonos, mousepads, cables y mejoras pequeñas que se notan, para gastar poco en tu setup.',
+      afiliado: 'Enlaces de afiliado: si compras desde aquí ganamos una comisión, sin costo extra para ti.',
+      ver: 'Ver en Amazon', buscar: 'Buscar en Amazon', precio: 'Precio en Amazon', nav: 'Secciones',
+      notaCat: `Productos de nuestro catálogo con precio aproximado de menos de $${TOPE} USD.`,
+      notaExtra: 'Estos no llevan precio en la página: míralo en Amazon, porque cambia según la oferta y tu país.',
+      envio: 'Si compras desde fuera de Estados Unidos', lista: ['Pon tu dirección en Amazon antes de elegir: así ves si lo envían a tu país y cuánto cuesta.', 'En algo de $15 el envío puede costar más que el producto. Suele salir mejor juntar varias cosas en un pedido.', 'Revisa quién lo vende y las condiciones de devolución.'],
+      a: '¿Quieres ver mi setup?', aBoton: 'Mi computadora', aHref: '/mi-computadora/', b: '¿Vas a armar una PC completa?', bBoton: 'Arma tu PC', bHref: '/arma-tu-pc/' }
+  : { chip: 'Budget setup', h1: 'Cheap gaming accessories', sub: 'Mice, headsets, mouse pads, cables and small upgrades you will actually notice, without spending much on your setup.',
+      afiliado: 'Affiliate links: if you buy from here we earn a commission, at no extra cost to you.',
+      ver: 'View on Amazon', buscar: 'Search on Amazon', precio: 'Price on Amazon', nav: 'Sections',
+      notaCat: `Products from our catalog with an approximate price under $${TOPE} USD.`,
+      notaExtra: 'No price shown here: check it on Amazon, since it changes with deals and your location.',
+      envio: 'Before you buy', lista: ['Set your delivery address on Amazon first, so you see whether it ships to you and the shipping cost.', 'On a $15 item, shipping can cost more than the product. Grouping several items in one order usually works out better.', 'Check who sells it and the return policy.'],
+      a: 'Want to see my setup?', aBoton: 'My PC', aHref: '/en/my-pc/', b: 'Building a whole PC?', bBoton: 'Build your PC', bHref: '/en/build-your-pc/' };
+---
+
+<section class="acc">
+  <div class="acc-hero">
+    <span class="acc-chip">{t.chip}</span>
+    <h1>{t.h1}</h1>
+    <p>{t.sub}</p>
+    <nav class="acc-nav" aria-label={t.nav}>
+      {[...catalogo, ...extras].map((g) => <a href={`#${g.id}`}>{g.titulo}</a>)}
+    </nav>
+    <p class="acc-afiliado">{t.afiliado}</p>
+  </div>
+
+  {catalogo.map((g, n) => (
+    <div class="acc-bloque" id={g.id}>
+      <h2>{g.titulo}</h2>
+      <p>{t.notaCat}</p>
+      <div class="product-grid">
+        {g.items.map((p, pos) => (
+          <ProductCard lang={lang} pos={n === 0 ? pos : undefined} product={{
+            id: p.id, name: p.nombre, price: `$${p.precio.toFixed(2)} USD`, description: p.descripcion,
+            imageUrl: p.imagenUrl, detailHref: p.href, amazonHref: p.enlaceAmazon, marca: p.marca,
+          }} />
+        ))}
+      </div>
+    </div>
+  ))}
+
+  {extras.map((g) => (
+    <div class="acc-bloque" id={g.id}>
+      <h2>{g.titulo}</h2>
+      <p>{t.notaExtra}</p>
+      <ul class="acc-lista">
+        {g.items.map((a: any) => (
+          <li>
+            <span class="acc-icono" aria-hidden="true"><CategoryIcon name={a.icono} /></span>
+            <div>
+              <span class="acc-tipo">{a.tipo[L]}</span>
+              <h3>{texto(a.nombre)}</h3>
+              <p>{a.nota[L]}</p>
+            </div>
+            <a
+              class="btn-amazon acc-boton"
+              href={a.asin ? `https://www.amazon.com/dp/${a.asin}?tag=${TAG}` : buscarEnAmazon(a.busqueda)}
+              target="_blank" rel="sponsored noopener noreferrer" data-producto={texto(a.nombre)} data-ubicacion="accesorios-baratos"
+            >{a.asin ? t.ver : t.buscar}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+
+  <div class="acc-bloque acc-envio">
+    <h2>{t.envio}</h2>
+    <ul>{t.lista.map((x) => <li>{x}</li>)}</ul>
+  </div>
+
+  <div class="acc-cierre">
+    <div><p>{t.a}</p><a class="btn" href={t.aHref}>{t.aBoton}</a></div>
+    <div><p>{t.b}</p><a class="btn" href={t.bHref}>{t.bBoton}</a></div>
+  </div>
+</section>
+
+<style>
+  .acc-hero { text-align: center; padding: 56px 0 12px; }
+  .acc-chip { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(124, 255, 203, 0.3); color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .acc-hero h1 { margin: 16px auto 12px; max-width: 18ch; font-size: clamp(2rem, 5.4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--text); }
+  .acc-hero > p { margin: 0 auto; max-width: 56ch; color: var(--text-muted); line-height: 1.7; }
+  .acc-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+  .acc-nav a { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: border-color 0.2s var(--ease); }
+  .acc-nav a:hover { border-color: var(--accent); }
+  .acc-hero .acc-afiliado { margin-top: 18px; font-size: 0.82rem; color: var(--text-dim); }
+
+  .acc-bloque { margin-top: 48px; scroll-margin-top: 96px; }
+  .acc-bloque > h2 { margin: 0 0 6px; color: var(--text); font-size: 1.6rem; }
+  .acc-bloque > p { margin: 0 0 18px; color: var(--text-dim); font-size: 0.9rem; }
+
+  .acc-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; }
+  .acc-lista li { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 14px 16px; padding: 20px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); }
+  .acc-icono { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: var(--r-sm); background: rgba(124, 255, 203, 0.08); color: var(--accent); }
+  .acc-icono :global(svg) { width: 28px; height: 28px; }
+  .acc-tipo { color: var(--accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .acc-lista h3 { margin: 4px 0 6px; color: var(--text); font-size: 1.08rem; line-height: 1.3; }
+  .acc-lista p { margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; }
+  .acc-boton { grid-column: 1 / -1; padding: 11px 16px; border-radius: var(--r-sm); background: var(--amazon); color: #fff; font-size: 0.9rem; font-weight: 600; text-align: center; text-decoration: none; }
+  .acc-boton:hover { filter: brightness(1.1); }
+
+  .acc-envio { color: var(--text-muted); line-height: 1.7; }
+  .acc-cierre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
+  .acc-cierre div { padding: 24px; text-align: center; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); }
+  .acc-cierre p { margin: 0 0 12px; color: var(--text); font-weight: 600; }
+  @media (max-width: 720px) { .acc-cierre { grid-template-columns: 1fr; } }
+</style>

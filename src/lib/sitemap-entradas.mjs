@@ -8,6 +8,7 @@ import { resolve } from 'node:path';
 import { construirFiltros, NOMBRES } from './filtros.mjs';
 import { analizar } from './analisis.mjs';
 import { ARMADOS } from '../data/armados.mjs';
+import { GRUPOS_CATALOGO, TOPE } from '../data/accesorios.mjs';
 import { BLACK_FRIDAY, CATEGORIAS_BF } from '../data/black-friday.mjs';
 
 // Todo cuelga de la raíz del proyecto; tanto `astro build` como el hook se ejecutan desde ahí.
@@ -98,6 +99,10 @@ export function listarEntradas() {
   const piezasDe = (lang, pares) => datos(PRODUCTOS[lang], pares.map(([c, i]) => productos[lang][c].find((p) => p.id === i)));
   const armado = (lang, pagina) => () => [archivo(pagina), archivo('src/components/ArmaTuPc.astro'), archivo('src/data/armados.mjs'), piezasDe(lang, ARMADOS.flatMap((a) => a.piezas))];
   add('/arma-tu-pc/', 'pages', armado('es', 'src/pages/arma-tu-pc/index.astro'), armado('en', 'src/pages/en/build-your-pc/index.astro'));
+  // Accesorios baratos: cambia con su lista y con los productos del catálogo que quedan por debajo del tope
+  const baratos = (lang, pagina) => () => [archivo(pagina), archivo('src/components/AccesoriosBaratos.astro'), archivo('src/data/accesorios.mjs'),
+    datos(PRODUCTOS[lang], GRUPOS_CATALOGO.flatMap((g) => g.cats).flatMap((c) => productos[lang][c].filter((p) => p.precio < TOPE)))];
+  add('/accesorios-gamer-baratos/', 'pages', baratos('es', 'src/pages/accesorios-gamer-baratos/index.astro'), baratos('en', 'src/pages/en/cheap-gaming-accessories/index.astro'));
   const miPc = (lang, pagina) => () => [archivo(pagina), archivo('src/components/MiPc.astro'), piezasDe(lang, [['procesadores', 7], ['memoria-ram', 26]])];
   add('/mi-computadora/', 'pages', miPc('es', 'src/pages/mi-computadora/index.astro'), miPc('en', 'src/pages/en/my-pc/index.astro'));
 

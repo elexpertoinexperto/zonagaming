@@ -51,6 +51,11 @@ export function indiceBusqueda(lang: 'es' | 'en'): EntradaBusqueda[] {
     }
   }
 
+  // Página de accesorios baratos (no es una categoría del catálogo, pero se busca igual)
+  out.push(en
+    ? { y: 'c', t: 'Cheap gaming accessories', u: '/en/cheap-gaming-accessories/', s: 'Budget setup', k: 'mouse pad mousepad wrist rest cable displayport thermal paste bluetooth adapter fan gpu bracket headphone hanger budget' }
+    : { y: 'c', t: 'Accesorios gamer baratos', u: '/accesorios-gamer-baratos/', s: 'Setup económico', k: 'mousepad alfombrilla pad reposamuñecas cable displayport pasta termica bluetooth adaptador ventilador soporte grafica gancho audifonos economicos' });
+
   // Guías del blog
   for (const a of en ? ARTICLES_EN : ARTICULOS_ES) {
     out.push({ y: 'b', t: a.titulo, u: a.href, s: a.tag, k: `${a.resumen} ${a.tag}` });

@@ -214,3 +214,9 @@ Tres capas, todas automáticas en cada commit (hook `pre-commit`, instalado con 
 - **Pruebas:** `node tools/probar-precios-amazon.mjs` (lógica, sin red) · `node tools/probar-build-amazon.mjs` (web entera con un Amazon simulado) ·
   `npm run amazon` (credenciales reales, 10 productos; `-- --todo` los 360 y avisa de los que no se venden o cambiaron mucho).
 - La API NO da reseñas ni estrellas, y sus fotos solo se pueden enlazar (24 h), no guardar.
+
+## Accesorios gamer baratos (/accesorios-gamer-baratos/ y /en/cheap-gaming-accessories/) — 26-dic-2026
+
+- `AccesoriosBaratos.astro` + `src/data/accesorios.mjs`. Lo del catálogo por debajo de `TOPE` ($30) sale solo; los accesorios que no están en el catálogo se escriben en el archivo de datos.
+- Accesorio con `asin` = botón directo a su ficha; con `busqueda` = búsqueda en Amazon con la etiqueta. Van sin precio a propósito (no lo sabemos y Amazon solo deja mostrar el de su API).
+- Los clics llevan `data-ubicacion="accesorios-baratos"` en el evento `amazon_click`. Enlazada desde Componentes, el pie, «Mi computadora» y el buscador.
