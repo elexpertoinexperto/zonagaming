@@ -400,7 +400,8 @@ export function analizar(catKey, producto, lista, lang, base, plural, listaEs = 
   const r = regla ? regla(normal, t, catKey) : { pros: [], contras: [], para: '', nopara: '', faqs: [] };
 
   // posición por precio
-  const ordenados = [...lista].sort((a, b) => a.precio - b.precio || a.id - b.id);
+  // Los que Amazon no vende ahora (sinOferta, ver src/lib/amazon) no cuentan para comparar precios; el propio producto sí, para ubicarlo
+  const ordenados = lista.filter((x) => !x.sinOferta || x.id === producto.id).sort((a, b) => a.precio - b.precio || a.id - b.id);
   const n = ordenados.length;
   const rank = ordenados.findIndex((x) => x.id === producto.id) + 1;
   const precios = ordenados.map((x) => x.precio);
@@ -431,14 +432,16 @@ export function analizar(catKey, producto, lista, lang, base, plural, listaEs = 
   const masCaro = vecino(ordenados[i + 1]);
 
   const nombreCorto = corto(producto.nombre, 48);
+  const suPrecio = producto.sinOferta ? '' : ` (${dinero(producto.precio)})`;
   const destaca = r.pros[0] ? r.pros[0].replace(/[.]$/, '') : '';
   const veredicto = r.clase ? t(
-    `${nombreCorto} es ${r.clase} (${dinero(producto.precio)})${destaca ? `. Lo mejor: ${destaca.charAt(0).toLowerCase() + destaca.slice(1)}` : ''}${r.contras[0] ? `. A tener en cuenta: ${r.contras[0].replace(/[.]$/, '').replace(/^./, (c) => c.toLowerCase())}` : ''}.`,
-    `${nombreCorto} is ${r.clase} (${dinero(producto.precio)})${destaca ? `. Best part: ${destaca.charAt(0).toLowerCase() + destaca.slice(1)}` : ''}${r.contras[0] ? `. Keep in mind: ${r.contras[0].replace(/[.]$/, '').replace(/^./, (c) => c.toLowerCase())}` : ''}.`,
+    `${nombreCorto} es ${r.clase}${suPrecio}${destaca ? `. Lo mejor: ${destaca.charAt(0).toLowerCase() + destaca.slice(1)}` : ''}${r.contras[0] ? `. A tener en cuenta: ${r.contras[0].replace(/[.]$/, '').replace(/^./, (c) => c.toLowerCase())}` : ''}.`,
+    `${nombreCorto} is ${r.clase}${suPrecio}${destaca ? `. Best part: ${destaca.charAt(0).toLowerCase() + destaca.slice(1)}` : ''}${r.contras[0] ? `. Keep in mind: ${r.contras[0].replace(/[.]$/, '').replace(/^./, (c) => c.toLowerCase())}` : ''}.`,
   ) : t(
-    `${nombreCorto} es una opción de ${tierTxt} dentro de nuestro catálogo de ${plural} (${dinero(producto.precio)})${destaca ? `. Lo mejor: ${destaca.charAt(0).toLowerCase() + destaca.slice(1)}` : ''}${r.contras[0] ? `. A tener en cuenta: ${r.contras[0].replace(/[.]$/, '').replace(/^./, (c) => c.toLowerCase())}` : ''}.`,
-    `${nombreCorto} is ${tier === 'entrada' ? 'an' : 'a'} ${tierTxt} option in our ${plural} catalog (${dinero(producto.precio)})${destaca ? `. Best part: ${destaca.charAt(0).toLowerCase() + destaca.slice(1)}` : ''}${r.contras[0] ? `. Keep in mind: ${r.contras[0].replace(/[.]$/, '').replace(/^./, (c) => c.toLowerCase())}` : ''}.`,
+    `${nombreCorto} es una opción de ${tierTxt} dentro de nuestro catálogo de ${plural}${suPrecio}${destaca ? `. Lo mejor: ${destaca.charAt(0).toLowerCase() + destaca.slice(1)}` : ''}${r.contras[0] ? `. A tener en cuenta: ${r.contras[0].replace(/[.]$/, '').replace(/^./, (c) => c.toLowerCase())}` : ''}.`,
+    `${nombreCorto} is ${tier === 'entrada' ? 'an' : 'a'} ${tierTxt} option in our ${plural} catalog${suPrecio}${destaca ? `. Best part: ${destaca.charAt(0).toLowerCase() + destaca.slice(1)}` : ''}${r.contras[0] ? `. Keep in mind: ${r.contras[0].replace(/[.]$/, '').replace(/^./, (c) => c.toLowerCase())}` : ''}.`,
   );
 
+  if (producto.sinOferta) return { nombreCorto, veredicto, posicion: null, tier, rank, total: n, mediana, ...r, masBarato: null, masCaro: null };
   return { nombreCorto, veredicto, posicion, tier, rank, total: n, mediana, ...r, masBarato, masCaro };
 }

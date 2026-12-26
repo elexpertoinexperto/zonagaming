@@ -813,6 +813,27 @@ header {
   color: var(--text-dim);
 }
 
+/* Rebaja que informa Amazon y producto sin oferta en este momento (src/lib/amazon) */
+.price-off {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(124, 255, 203, 0.14);
+  color: #7cffcb;
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+.product-card-footer > .price-out,
+.precio.price-out {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
 .product-card-footer > span {
   display: block;
   font-size: 1.3rem;

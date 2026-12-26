@@ -16,6 +16,7 @@ const base = isEn ? `/en/${SLUG_EN[cat]}` : `/${cat}`;
 const lista = ((isEn ? productosEn : productosEs) as any)[cat] as any[];
 
 const filas = lista
+  .filter((p) => !p.sinOferta) // lo que Amazon no vende ahora no se recomienda (src/lib/amazon)
   .map((p) => { const es = (productosEs as any)[cat].find((x: any) => x.id === p.id); return { p, n: nivelGpu(es) }; })
   .sort((a, b) => a.p.precio - b.p.precio || a.p.id - b.p.id);
 const href = (p: any) => `${base}/${p.slug}-${p.id}/`;

@@ -1,5 +1,7 @@
 ---
 import { altProducto, claveDeRuta } from '../lib/alt-texto.mjs';
+import productos from '../data/productos.json';
+import { textoPrecio } from '../lib/amazon/textos.mjs';
 
 interface Props {
   nombre: string;
@@ -16,7 +18,9 @@ const { nombre, descripcion, especificaciones, precio, enlaceAmazon, imagenPath,
 const isEn = lang === 'en';
 const tSpecs = isEn ? 'Specifications' : 'Especificaciones';
 const tPrice = isEn ? 'Price' : 'Precio';
-const tPriceNote = isEn ? '*Check the price for your location' : '*Verifica el precio según tu ubicación';
+// Hora, rebaja y disponibilidad del precio de Amazon (src/lib/amazon); sin precio del día, el aviso de siempre
+const idFicha = parseInt(Astro.url.pathname.split('/').filter(Boolean).pop()?.split('-').pop() ?? '', 10);
+const tp = textoPrecio((productos as any)[claveDeRuta(Astro.url.pathname) ?? '']?.find((p: any) => p.id === idFicha), lang);
 const tAmazon = isEn ? 'View on Amazon' : 'Ver en Amazon';
 // Aviso junto al botón: Amazon pide identificar los enlaces de afiliado de forma clara
 const tAfiliado = isEn ? 'Affiliate link: we earn a commission if you buy, at no extra cost to you.' : 'Enlace de afiliado: ganamos una comisión si compras, sin costo extra para ti.';
@@ -40,8 +44,10 @@ const altImagen = altProducto(claveDeRuta(Astro.url.pathname), nombre, lang);
       <div class="compra">
         <div class="compra-precio">
           <span class="precio-label">{tPrice}</span>
-          <p class="precio">${precio.toFixed(2)} <small>USD</small>*</p>
-          <small class="price-note">{tPriceNote}</small>
+          {tp.disponible
+            ? <p class="precio" data-precio-vivo={tp.vivo} data-caducado={tp.vivo && tp.caducado}>${precio.toFixed(2)} <small>USD</small>*{tp.descuento && <em class="price-off">-{tp.descuento}%</em>}</p>
+            : <p class="precio price-out">{tp.agotado}</p>}
+          {tp.disponible && <small class="price-note">{tp.antes && <s>${tp.antes.toFixed(2)}</s>}{tp.antes && ' '}{tp.nota}</small>}
         </div>
         <a href={enlaceAmazon} target="_blank" rel="sponsored noopener noreferrer" class="btn-amazon" data-producto={nombre} data-ubicacion="ficha">
           {tAmazon}

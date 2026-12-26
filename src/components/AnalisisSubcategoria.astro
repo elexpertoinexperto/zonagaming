@@ -13,12 +13,16 @@ const t = (es: string, en: string) => (isEn ? en : es);
 
 const ord = [...items].sort((a, b) => a.precio - b.precio || a.id - b.id);
 const n = ord.length;
-const precios = ord.map((p) => p.precio);
-const min = precios[0], max = precios[n - 1];
-const mediana = n % 2 ? precios[(n - 1) / 2] : (precios[n / 2 - 1] + precios[n / 2]) / 2;
-const barato = ord[0];
-const caro = ord[n - 1];
-const equilibrado = [...ord].sort((a, b) => Math.abs(a.precio - mediana) - Math.abs(b.precio - mediana))[0];
+// Precios y opciones destacadas: solo lo que Amazon vende ahora (sinOferta, ver src/lib/amazon); la tabla sí los lista todos
+const conOferta = ord.filter((p) => !p.sinOferta);
+const venta = conOferta.length ? conOferta : ord;
+const v = venta.length;
+const precios = venta.map((p) => p.precio);
+const min = precios[0], max = precios[v - 1];
+const mediana = v % 2 ? precios[(v - 1) / 2] : (precios[v / 2 - 1] + precios[v / 2]) / 2;
+const barato = venta[0];
+const caro = venta[v - 1];
+const equilibrado = [...venta].sort((a, b) => Math.abs(a.precio - mediana) - Math.abs(b.precio - mediana))[0];
 
 const marcas = new Map<string, number>();
 for (const p of items) if (p.marca) { const m = marcaNorm(p) || p.marca; marcas.set(m, (marcas.get(m) ?? 0) + 1); }
@@ -93,7 +97,7 @@ const picks = [
         {ord.map((p) => (
           <tr>
             <td><a href={href(p)}>{corto(p.nombre, 64)}</a></td>
-            <td>{dinero(p.precio)}*</td>
+            <td>{p.sinOferta ? '—' : `${dinero(p.precio)}*`}</td>
             {cols.map((c) => <td>{val(p, c)}</td>)}
           </tr>
         ))}

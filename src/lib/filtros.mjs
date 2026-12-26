@@ -334,14 +334,22 @@ export function construirFiltros(productos) {
     const usadosEs = new Set();
     const usadosEn = new Set();
     salida[cat] = [];
+    // Con precios de Amazon del día (src/lib/amazon) la subcategoría existe o no según el precio de REFERENCIA del archivo: así sus URLs
+    // son las mismas que ve el sitemap y no aparecen y desaparecen a diario. Los productos que contiene sí salen del precio del día.
+    const deBase = lista.map((p) => (p.precioBase == null ? p : { ...p, precio: p.precioBase }));
     for (const d of defs) {
-      const items = lista.filter((p) => d.test(p));
-      if (items.length < (d.min ?? MIN_PRODUCTOS) || items.length === lista.length) continue;
+      const enBase = deBase.filter((p) => d.test(p)).length;
+      if (enBase < (d.min ?? MIN_PRODUCTOS) || enBase === lista.length) continue;
+      const vende = d.grupo === 'precio' ? lista.filter((p) => !p.sinOferta) : lista;
+      let items = vende.filter((p) => d.test(p));
+      // Si hoy ninguno entra en el tramo, la página se queda con los más cercanos en vez de dar un 404
+      if (!items.length) items = deBase.filter((p) => d.test(p)).map((p) => lista.find((x) => x.id === p.id));
       let slugEs = d.slugEs ?? slugify(d.es);
       let slugEn = d.slugEn ?? slugify(d.en);
       if (usadosEs.has(slugEs) || usadosEn.has(slugEn)) continue;
       usadosEs.add(slugEs); usadosEn.add(slugEn);
-      const precios = items.map((p) => p.precio);
+      const conPrecio = items.filter((p) => !p.sinOferta);
+      const precios = (conPrecio.length ? conPrecio : items).map((p) => p.precio);
       const marcas = [...new Set(items.map(marcaNorm).filter(Boolean))];
       salida[cat].push({
         cat, grupo: d.grupo, es: d.es, en: d.en, slugEs, slugEn, tipEs: d.tipEs, tipEn: d.tipEn,

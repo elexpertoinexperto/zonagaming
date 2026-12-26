@@ -24,7 +24,7 @@ export function GET({ props }: { props: { cat: string; lang: 'es' | 'en' } }) {
     const extra: Record<string, unknown> = {};
     if (cat === 'tarjetas-graficas') { const n = nivelGpu(es); extra.pts = n.puntos; extra.nivel = n.clase.etiqueta[lang]; }
     if (cat === 'procesadores') extra.pts = puntuarCpu(es).puntos;
-    return { id: p.id, n: p.nombre, m: p.marca || undefined, p: p.precio, f: p.precioFecha || undefined, img: p.imagenUrl, href: `${base}/${p.slug}-${p.id}/`, specs, ...extra };
+    return { id: p.id, n: p.nombre, m: p.marca || undefined, p: p.precio, f: p.precioFecha || undefined, no: p.sinOferta || undefined, img: p.imagenUrl, href: `${base}/${p.slug}-${p.id}/`, specs, ...extra };
   });
   return new Response(JSON.stringify({ cat, nombre: (NOMBRES as any)[cat][en ? 'enTit' : 'esTit'], base, items }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },

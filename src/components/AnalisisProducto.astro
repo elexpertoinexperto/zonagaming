@@ -31,14 +31,14 @@ const schema = a && a.faqs.length ? {
   '@type': 'FAQPage',
   mainEntity: a.faqs.map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 } : null;
-const fecha = producto?.precioFecha ? String(producto.precioFecha).slice(0, 10) : '';
+const fecha = producto?.precioFecha && !producto.sinOferta ? String(producto.precioFecha).slice(0, 10) : '';
 ---
 
 {a && (
   <section class="analisis" aria-labelledby={`analisis-${id}`}>
     <h2 id={`analisis-${id}`}>{t.title}: {a.nombreCorto}</h2>
     <p class="an-veredicto">{a.veredicto}</p>
-    <p class="an-pos"><strong>{t.pos}:</strong> {a.posicion}</p>
+    {a.posicion && <p class="an-pos"><strong>{t.pos}:</strong> {a.posicion}</p>}
 
     <div class="an-cols">
       {a.pros.length > 0 && (

@@ -21,6 +21,8 @@ export function pieza(cat, id, lang = 'es') {
     cat,
     nombre: p.nombre,
     precio: Number(p.precio),
+    precioBase: Number(p.precioBase ?? p.precio),
+    precioVivo: p.precioVivo, precioAntes: p.precioAntes, descuento: p.descuento, sinOferta: p.sinOferta,
     specs: p.especificaciones ?? {},
     amazon: p.enlaceAmazon,
     ficha: lang === 'en' ? `/en/${SLUG_EN[cat]}/${p.slug}-${p.id}/` : `/${cat}/${p.slug}-${p.id}/`,

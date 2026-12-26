@@ -13,7 +13,8 @@
     "astro": "astro",
     "hooks:install": "node tools/instalar-hooks.mjs",
     "lastmod": "node tools/actualizar-lastmod.mjs",
-    "auditar": "node tools/auditar-catalogo.mjs"
+    "auditar": "node tools/auditar-catalogo.mjs",
+    "amazon": "node tools/probar-credenciales-amazon.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

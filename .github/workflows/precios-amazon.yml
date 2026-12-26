@@ -1,0 +1,28 @@
+# Vuelve a publicar la web dos veces al día para que los precios de Amazon sean los del día.
+# Solo llama al «deploy hook» de Cloudflare Pages: los precios se piden durante la compilación (src/lib/amazon) y no pasan por Git.
+# Necesita el secreto CLOUDFLARE_DEPLOY_HOOK (GitHub → Settings → Secrets and variables → Actions).
+name: Precios de Amazon
+
+on:
+  schedule:
+    - cron: '17 11 * * *' # 6:17 a. m. en Colombia
+    - cron: '17 23 * * *' # 6:17 p. m. en Colombia
+  workflow_dispatch: # botón «Run workflow» para actualizar a mano
+
+permissions: {}
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pedir a Cloudflare que publique de nuevo
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::Falta el secreto CLOUDFLARE_DEPLOY_HOOK: no se actualizan los precios"
+            exit 0
+          fi
+          curl -fsS --retry 4 --retry-all-errors --max-time 60 -o /dev/null -X POST "$HOOK"
+          echo "Publicación pedida"

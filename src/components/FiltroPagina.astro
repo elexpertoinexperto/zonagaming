@@ -41,8 +41,9 @@ const items = productosDelFiltro(f, lang).slice().sort((a: any, b: any) => a.pre
 const listado = conImagenPrimero(items);
 const precio = (n: number) => `$${n.toFixed(2)}`;
 const hrefProducto = (p: any) => `${base}/${p.slug}-${p.id}/`;
-const barato = items[0];
-const caro = items[items.length - 1];
+const enVenta = items.filter((p: any) => !p.sinOferta); // lo que Amazon vende ahora (src/lib/amazon)
+const barato = enVenta[0] ?? items[0];
+const caro = enVenta[enVenta.length - 1] ?? items[items.length - 1];
 const marcas = f.marcas.slice(0, 5);
 const listaMarcas = marcas.join(', ');
 

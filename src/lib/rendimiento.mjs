@@ -167,23 +167,26 @@ function etiquetaFps(juego, margen) {
 const nombreCorto = (p) => p.nombre.replace(/\s+/g, ' ').trim();
 const ref = (x) => ({ categoria: null, slug: x.p.slug, id: x.p.id, nombre: nombreCorto(x.p) });
 
+// Lo que Amazon no vende ahora (sinOferta, ver src/lib/amazon) no se recomienda, salvo que no quede otra cosa
+const enVenta = (lista) => { const v = lista.filter((x) => !x.p.sinOferta); return v.length ? v : lista; };
+
 // Recomendación completa GPU + CPU + RAM para un juego
 export function recomendarParaJuego(juego, catalogo) {
   // GPU: la de mejor relación que cubre la exigencia en el nivel que pide el juego
   const objetivo = NIVELES.find((n) => n.res === juego.objetivo.res && n.ajuste === juego.objetivo.ajuste);
   const gpuLista = elegir(
-    catalogo['tarjetas-graficas'].filter((g) => g.vram >= objetivo.vram),
+    enVenta(catalogo['tarjetas-graficas'].filter((g) => g.vram >= objetivo.vram)),
     juego.gpu * objetivo.coste
   );
   const gpu = gpuLista[0];
 
   // CPU: la de mejor relación que cubre la exigencia
-  const cpuLista = elegir(catalogo.procesadores, juego.cpu);
+  const cpuLista = elegir(enVenta(catalogo.procesadores), juego.cpu);
   const cpu = cpuLista[0];
 
   // RAM: compatible con la plataforma del CPU elegido y con la capacidad que pide el juego
   const tiposOk = PLATAFORMA_RAM[cpu.plataforma];
-  const ramCand = catalogo['memoria-ram'].filter((r) => tiposOk.includes(r.tipo) && r.gb >= juego.ramGB);
+  const ramCand = enVenta(catalogo['memoria-ram'].filter((r) => tiposOk.includes(r.tipo) && r.gb >= juego.ramGB));
   const ramLista = [...ramCand].sort((a, b) => valor(b) - valor(a) || b.puntos - a.puntos);
   const ram = ramLista[0];
 

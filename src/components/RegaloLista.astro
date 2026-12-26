@@ -1,7 +1,9 @@
 ---
 // Lista de ideas de regalo dentro de un artículo: tarjetas con foto, precio del catálogo, botón de Amazon y ficha.
-// Si un precio se sale del tramo del título (min–max) el build falla, para que la guía no prometa un presupuesto que ya no es.
+// Si el precio de REFERENCIA se sale del tramo del título (min–max) el build falla, para que la guía no prometa un presupuesto que ya no es.
+// Con el precio de Amazon del día (src/lib/amazon) el regalo que se sale, o que no se vende ahora, se oculta y vuelve solo cuando encaje.
 import { pieza } from '../lib/piezas.mjs';
+import { textoPrecio } from '../lib/amazon/textos.mjs';
 
 type Idea = { cat: string; id: number; nota: string };
 interface Props { lang?: 'es' | 'en'; ideas: Idea[]; min?: number; max?: number }
@@ -10,9 +12,9 @@ const es = lang !== 'en';
 
 const lista = ideas.map((i) => {
   const p = pieza(i.cat, i.id, lang);
-  if (p.precio < min || p.precio >= max) throw new Error(`[RegaloLista] ${p.nombre} cuesta $${p.precio} y el tramo es $${min}–$${max}`);
-  return { ...p, nota: i.nota };
-});
+  if (p.precioBase < min || p.precioBase >= max) throw new Error(`[RegaloLista] ${p.nombre} cuesta $${p.precioBase} y el tramo es $${min}–$${max}`);
+  return { ...p, nota: i.nota, tp: textoPrecio(p, lang) };
+}).filter((p) => p.tp.disponible && p.precio >= min && p.precio < max);
 const t = es ? { ver: 'Ver en Amazon', ficha: 'Detalles', aviso: '*Precio aproximado' } : { ver: 'View on Amazon', ficha: 'Details', aviso: '*Approximate price' };
 ---
 
@@ -23,7 +25,7 @@ const t = es ? { ver: 'Ver en Amazon', ficha: 'Detalles', aviso: '*Precio aproxi
       <div>
         <h3>{p.nombre}</h3>
         <p>{p.nota}</p>
-        <span class="regalo-precio">${p.precio.toFixed(2)} USD* <small>{t.aviso}</small></span>
+        <span class="regalo-precio" data-precio-vivo={p.tp.vivo} data-caducado={p.tp.vivo && p.tp.caducado}>${p.precio.toFixed(2)} USD* <small>{p.tp.vivo ? p.tp.nota : t.aviso}</small></span>
         <span class="regalo-acciones">
           <a class="btn-amazon regalo-boton" href={p.amazon} target="_blank" rel="sponsored noopener noreferrer" data-producto={p.nombre} data-ubicacion="guia-regalos">{t.ver}</a>
           <a class="regalo-ficha" href={p.ficha}>{t.ficha}</a>

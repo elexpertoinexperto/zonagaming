@@ -1,6 +1,8 @@
 ---
 import { altProducto, claveDeRuta } from '../lib/alt-texto.mjs';
 import variantes from '../data/imagenes-variantes.json';
+import productos from '../data/productos.json';
+import { textoPrecio } from '../lib/amazon/textos.mjs';
 
 type ProductCardData = {
   id?: number | string;
@@ -34,7 +36,8 @@ const tCompare = idioma === 'en' ? 'Compare' : 'Comparar';
 // Botón directo a Amazon en la tarjeta, con su aviso de enlace de afiliado al lado (Amazon pide identificarlo)
 const tAmazon = idioma === 'en' ? 'View on Amazon' : 'Ver en Amazon';
 const tAfiliado = idioma === 'en' ? 'Affiliate link' : 'Enlace de afiliado';
-const tPriceNote = idioma === 'en' ? '*Check the price for your location' : '*Verifica el precio según tu ubicación';
+// Hora, rebaja y disponibilidad del precio de Amazon (src/lib/amazon); sin precio del día, el aviso de siempre
+const tp = textoPrecio((productos as any)[cmpCat ?? '']?.find((p: any) => p.id === cmpId), idioma);
 const altImagen = altProducto(claveDeRuta(hrefFicha), product.name, hrefFicha.startsWith('/en/') ? 'en' : lang);
 ---
 
@@ -57,7 +60,9 @@ const altImagen = altProducto(claveDeRuta(hrefFicha), product.name, hrefFicha.st
     </div>
 
     <div class="product-card-footer">
-      <span>{product.price}*<small class="price-note">{tPriceNote}</small></span>
+      {tp.disponible
+        ? <span data-precio-vivo={tp.vivo} data-caducado={tp.vivo && tp.caducado}>{product.price}*{tp.descuento && <em class="price-off">-{tp.descuento}%</em>}<small class="price-note">{tp.antes && <s>${tp.antes.toFixed(2)}</s>}{tp.antes && ' '}{tp.nota}</small></span>
+        : <span class="price-out">{tp.agotado}</span>}
        <div class="product-card-actions">
         {product.detailHref && (
           <a class="btn btn-small" href={product.detailHref}>{tDetails}</a>

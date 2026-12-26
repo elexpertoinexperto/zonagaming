@@ -47,8 +47,8 @@ const especificacionesSchema = pLang
   : [];
 const nombreCategoria = productoPagina ? ((NOMBRES as any)[segs[0]]?.[isEn ? 'enTit' : 'esTit'] ?? undefined) : undefined;
 
-// Product + Offer (precio y moneda reales de la ficha). Sin availability ni valoraciones: no verificamos stock en Amazon ni tenemos reseñas propias,
-// y marcarlo sería afirmar algo falso; el precio sí es el del catálogo (con su fecha en la propia página).
+// Product + Offer (precio y moneda reales de la ficha). availability solo cuando la informa la API de Amazon en esta publicación (precioVivo);
+// sin ella no se marca, porque sería afirmar algo sin verificar. Sin valoraciones: no tenemos reseñas propias.
 const productSchema = productoPagina && productoLang ? {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -66,6 +66,7 @@ const productSchema = productoPagina && productoLang ? {
     "url": Astro.url.href,
     "price": Number(productoPagina.precio).toFixed(2),
     "priceCurrency": "USD",
+    ...(productoPagina.precioVivo ? { "availability": `https://schema.org/${productoPagina.sinOferta ? 'OutOfStock' : 'InStock'}` } : {}),
     "itemCondition": "https://schema.org/NewCondition"
   }
 } : null;
@@ -144,5 +145,16 @@ const articleSchema = article ? {
 
       <Footer />
     </div>
+    <script>
+      // Las normas de Amazon no dejan enseñar un precio de su API pasadas 24 h. La web se publica dos veces al día; si alguna
+      // vez falla, este seguro cambia el precio viejo por «Mira el precio actual en Amazon» (los del catálogo no llevan la marca).
+      const LIMITE = 24 * 60 * 60 * 1000;
+      document.querySelectorAll<HTMLElement>('[data-precio-vivo]').forEach((el) => {
+        if (Date.now() - Date.parse(el.dataset.precioVivo ?? '') <= LIMITE) return;
+        el.textContent = el.dataset.caducado ?? '';
+        el.classList.add('price-out');
+        el.parentElement?.querySelectorAll('.price-note').forEach((n) => n.remove());
+      });
+    </script>
   </body>
 </html>

@@ -1,4 +1,6 @@
 ---
+import productos from '../data/productos.json';
+import { DESCARGO } from '../lib/amazon/textos.mjs';
 import CompareTray from './CompareTray.astro';
 import AvisoCookies from './AvisoCookies.astro';
 import { CATS_EN, UI_EN, SLUG_EN, toEnPath, toEsPath } from '../i18n/en';
@@ -76,6 +78,8 @@ const t = isEn
     };
 // Aviso obligatorio del Programa de Afiliados de Amazon: visible en todas las páginas
 const privacyHref = isEn ? '/en/privacy/' : '/privacidad/';
+// ¿Esta publicación lleva precios de la API de Amazon? Entonces su descargo es obligatorio (src/lib/amazon)
+const hayPreciosVivos = Object.values(productos as any).some((l: any) => l.some((p: any) => p.precioVivo));
 ---
 
 <footer>
@@ -144,7 +148,7 @@ const privacyHref = isEn ? '/en/privacy/' : '/privacidad/';
     </nav>
   </div>
 
-  <p class="footer-afiliado">{t.affiliate}</p>
+  <p class="footer-afiliado">{t.affiliate}{hayPreciosVivos && ` ${DESCARGO[isEn ? 'en' : 'es']}`}</p>
 
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 Monckey Gamer</span>

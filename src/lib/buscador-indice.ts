@@ -46,7 +46,7 @@ export function indiceBusqueda(lang: 'es' | 'en'): EntradaBusqueda[] {
       out.push({
         y: 'p', t: p.nombre, u: `${base}${p.slug}-${p.id}/`, s: [p.marca, nombreCat].filter(Boolean).join(' · '),
         k: unicos([p.marca, ...Object.values(p.especificaciones ?? {}).map(String)]).join(' '),
-        p: `$${Number(p.precio).toFixed(2)}`,
+        p: p.sinOferta ? '' : `$${Number(p.precio).toFixed(2)}`,
       });
     }
   }

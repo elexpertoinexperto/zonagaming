@@ -196,3 +196,21 @@ Tres capas, todas automáticas en cada commit (hook `pre-commit`, instalado con 
 - Es una sola página por idioma: va en `noindex, follow` y fuera del sitemap (excepción en `probar-sitemaps.mjs`). Sin enlaces de Amazon: solo «Detalles».
 - El comparador antiguo de dos huecos (`Comparador.astro`) ya solo está en la portada; salió de las 24 categorías (≈160 KB menos por página).
 - El nombre del producto en las tarjetas es un enlace a la ficha (h2 > a). Filtro de gráficas «Fabricante del chipset»: NVIDIA, AMD e Intel (Intel con `min: 2`).
+
+## Precios de Amazon del día (Creators API) — 26-dic-2026
+
+- **Qué hace:** al compilar en Cloudflare Pages, `src/lib/amazon/integracion.mjs` pide a Amazon el precio de los 360 ASIN (36 llamadas, ~40 s) y los pone
+  EN MEMORIA encima de `productos.json` / `productos-en.json`. Toda la web usa ese precio: tarjetas, fichas, análisis, subcategorías, recomendador, comparador,
+  buscador, armados, guía de regalos y JSON-LD. Los archivos no cambian: el `precio` de los JSON es el **de referencia**.
+- **Por qué no se guardan en Git:** Amazon no deja almacenar un precio más de 24 h y este repositorio es público.
+- **Cada cuánto:** `.github/workflows/precios-amazon.yml` llama al *deploy hook* de Cloudflare a las 6:17 a. m. y 6:17 p. m. (Colombia). Botón «Run workflow» para hacerlo a mano.
+- **Credenciales:** `AMAZON_CREDENTIAL_ID`, `AMAZON_CREDENTIAL_SECRET`, `AMAZON_CREDENTIAL_VERSION` en las variables de Cloudflare Pages (tipo «Secret»), y en `.env` para
+  probar en local (ignorado por Git, igual que cualquier `.csv`). NUNCA en el código, en un commit ni en un chat.
+- **Si algo falla** (Amazon caído, sin acceso por 30 días sin ventas, menos de la mitad con precio) la web se publica igual con los precios de referencia y su aviso de siempre.
+  El motivo sale en el registro de la compilación, línea `[precios-amazon]`. Si la actualización deja de correr, a las 24 h el navegador cambia el precio por «Mira el precio actual en Amazon».
+- **En local está apagado** (el hook de git compila el sitio y refecharía el sitemap). Para verlo: `PRECIOS_AMAZON=1`.
+- **Campos que añade a cada producto:** `precioBase`, `precioVivo` (hora), `precioAntes` + `descuento` (rebaja que informa Amazon), `sinOferta` (no se vende ahora: no se enseña precio ni se recomienda).
+- **Subcategorías de precio:** la página existe o no según `precioBase` (URLs estables, iguales a las del sitemap); los productos que contiene salen del precio del día.
+- **Pruebas:** `node tools/probar-precios-amazon.mjs` (lógica, sin red) · `node tools/probar-build-amazon.mjs` (web entera con un Amazon simulado) ·
+  `npm run amazon` (credenciales reales, 10 productos; `-- --todo` los 360 y avisa de los que no se venden o cambiaron mucho).
+- La API NO da reseñas ni estrellas, y sus fotos solo se pueden enlazar (24 h), no guardar.

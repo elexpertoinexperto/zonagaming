@@ -24,14 +24,14 @@ const componentes = [
     nombre: cpu.nombre,
     texto: es ? '8 núcleos y 16 hilos en socket AM4: sigue dando pelea para jugar y trabajar a la vez.' : '8 cores and 16 threads on socket AM4: still strong for gaming and multitasking.',
     datos: es ? ['8 núcleos / 16 hilos', 'Hasta 4,7 GHz', 'Socket AM4'] : ['8 cores / 16 threads', 'Up to 4.7 GHz', 'Socket AM4'],
-    imagen: cpu.imagen, amazon: cpu.amazon, directo: true, ficha: cpu.ficha, precio: cpu.precio, nota: null,
+    imagen: cpu.imagen, amazon: cpu.amazon, directo: true, ficha: cpu.ficha, precio: cpu.sinOferta ? null : cpu.precio, nota: null,
   },
   {
     clase: 'ram', icono: 'ram', rol: es ? 'Memoria RAM · 32 GB' : 'RAM · 32 GB',
     nombre: ram.nombre,
     texto: es ? 'El kit de 32 GB que recomiendo para acompañar al Ryzen 7 5800X.' : 'The 32 GB kit I recommend to pair with the Ryzen 7 5800X.',
     datos: es ? ['32 GB (2 × 16 GB)', 'DDR4 3600 MHz', 'CL16'] : ['32 GB (2 × 16 GB)', 'DDR4 3600 MHz', 'CL16'],
-    imagen: ram.imagen, amazon: ram.amazon, directo: true, ficha: ram.ficha, precio: ram.precio,
+    imagen: ram.imagen, amazon: ram.amazon, directo: true, ficha: ram.ficha, precio: ram.sinOferta ? null : ram.precio,
     nota: es
       ? 'Ojo: este no es exactamente mi kit. Tengo 32 GB DDR4 en cuatro módulos, pero no sé cómo revisar la marca, así que te dejo uno bueno.'
       : 'Note: this is not exactly my kit. I have 32 GB of DDR4 in four sticks, but I do not know how to check the brand, so here is a good one.',

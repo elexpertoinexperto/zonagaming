@@ -3,6 +3,7 @@
 import CategoryIcon from './CategoryIcon.astro';
 import { ARMADOS } from '../data/armados.mjs';
 import { pieza, buscarEnAmazon } from '../lib/piezas.mjs';
+import { textoPrecio } from '../lib/amazon/textos.mjs';
 
 interface Props { lang?: 'es' | 'en' }
 const { lang = 'es' } = Astro.props;
@@ -23,6 +24,8 @@ const armados = ARMADOS.map((a) => {
   const piezas = a.piezas.map(([cat, id]) => ({ ...pieza(cat as string, id as number, lang), rol: ROL[cat as string][L], icono: ROL[cat as string].icono }));
   return { ...a, piezas, total: piezas.reduce((s, p) => s + p.precio, 0) };
 });
+const conHora = armados.flatMap((a) => a.piezas).find((p) => p.precioVivo && !p.sinOferta);
+const notaVivo = conHora ? textoPrecio(conHora, lang).nota.replace(/^[*]/, '') : '';
 const dinero = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 
 const t = es
@@ -82,7 +85,7 @@ const t = es
             <div class="arma-datos">
               <span class="arma-rol">{p.rol}</span>
               <a class="arma-nombre" href={p.ficha}>{p.nombre}</a>
-              <span class="arma-precio">${p.precio.toFixed(2)} USD*</span>
+              <span class="arma-precio">{p.sinOferta ? textoPrecio(p, lang).agotado : `$${p.precio.toFixed(2)} USD*`}</span>
             </div>
             <a class="btn-amazon arma-boton" href={p.amazon} target="_blank" rel="sponsored noopener noreferrer" data-producto={p.nombre} data-ubicacion={`arma-tu-pc-${a.id}`}>{t.ver}</a>
           </li>
@@ -99,7 +102,7 @@ const t = es
     </article>
   ))}
 
-  <p class="arma-nota">{t.nota}</p>
+  <p class="arma-nota">{t.nota}{notaVivo && ` ${notaVivo}`}</p>
 
   <div class="arma-consejos">
     <h2>{t.consejos}</h2>
