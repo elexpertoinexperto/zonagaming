@@ -1,0 +1,12 @@
+---
+// Objeto 3D de la categoría (public/3d/, hecho con tools/3d/hacer.py). Es decorativo: sin alt y oculto a lectores de pantalla.
+// Al cargar solo se baja la imagen fija; el video lo pone src/scripts/objeto3d.ts cuando la página ya cargó y el objeto se ve.
+//   modo "auto"  → se mueve solo mientras está en pantalla (cabeceras)
+//   modo "hover" → se mueve al pasar el cursor por su tarjeta
+interface Props { cat: string; modo?: 'auto' | 'hover'; pequeno?: boolean; clase?: string }
+const { cat, modo = 'auto', pequeno = false, clase = '' } = Astro.props;
+const lado = pequeno ? 280 : 640;
+---
+<span class:list={['obj3d', clase]} data-obj3d={cat} data-modo={modo} aria-hidden="true">
+  <img src={`/3d/${cat}${pequeno ? '-s' : ''}.webp`} alt="" width={lado} height={lado} loading={pequeno ? 'lazy' : 'eager'} decoding="async" />
+</span>

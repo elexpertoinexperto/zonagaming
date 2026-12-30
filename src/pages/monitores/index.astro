@@ -3,6 +3,7 @@ import TextoSEO from '../../components/TextoSEO.astro';
 import { seoDe } from '../../lib/seo-keywords.mjs';
 import SiteLayout from '../../components/SiteLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import Objeto3D from '../../components/Objeto3D.astro';
 import FiltrosNav from '../../components/FiltrosNav.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import BestSellers from '../../components/BestSellers.astro';
@@ -46,6 +47,7 @@ const bestSellerProducts = productsData.slice(0, 3).map((p) => ({
       <span>{productsData.length} monitores disponibles</span>
       <span>Compra directa en Amazon</span>
     </div>
+    <Objeto3D cat="monitores" clase="category-3d" />
   </section>
 
   <FiltrosNav catKey="monitores" lang="es" />

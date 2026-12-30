@@ -26,3 +26,7 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# Objetos 3D: no cambian casi nunca; el navegador los guarda 30 días (si se rehacen, cambiar el nombre)
+/3d/*
+  Cache-Control: public, max-age=2592000

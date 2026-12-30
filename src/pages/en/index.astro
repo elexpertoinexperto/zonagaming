@@ -3,7 +3,7 @@ import Gtm from '../../components/Gtm.astro';
 import '../../styles.css';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import CategoryIcon from '../../components/CategoryIcon.astro';
+import Objeto3D from '../../components/Objeto3D.astro';
 import BestSellers from '../../components/BestSellers.astro';
 import Comparador from '../../components/Comparador.astro';
 import HexVault from '../../components/HexVault.astro';
@@ -20,7 +20,7 @@ const ram = (productos['memoria-ram'] as any[]);
 const categories = Object.entries(CATS_EN).map(([key, cat]) => ({
   label: cat.label,
   slug: `/en/${SLUG_EN[key]}/`,
-  icon: cat.icon,
+  key,
   description: cat.cardDescription,
 }));
 
@@ -90,8 +90,6 @@ const bestSellerProducts = [
         <div class="hero-bg" aria-hidden="true">
           <div class="hero-emblem">
             <span class="em-glow"></span>
-            <span class="em-pulse"></span>
-            <span class="em-pulse em-pulse-2"></span>
             <svg class="em-ring em-ring-a" viewBox="0 0 400 400" fill="none">
               <defs>
                 <linearGradient id="em-grad" x1="0" y1="0" x2="1" y2="1">
@@ -110,16 +108,8 @@ const bestSellerProducts = [
               <circle cx="200" cy="200" r="150" stroke="url(#em-grad)" stroke-opacity="0.22" stroke-width="1" />
               <circle cx="200" cy="200" r="150" stroke="url(#em-sweep)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="250 693" />
             </svg>
-            <div class="em-orbit">
-            <span class="em-chip" style="left: 50.00%; top: 4.00%; --i: 0"><span class="em-chip-in"><CategoryIcon name="gpu" /></span></span>
-            <span class="em-chip" style="left: 89.84%; top: 27.00%; --i: 1"><span class="em-chip-in"><CategoryIcon name="cpu" /></span></span>
-            <span class="em-chip" style="left: 89.84%; top: 73.00%; --i: 2"><span class="em-chip-in"><CategoryIcon name="ram" /></span></span>
-            <span class="em-chip" style="left: 50.00%; top: 96.00%; --i: 3"><span class="em-chip-in"><CategoryIcon name="ssd" /></span></span>
-            <span class="em-chip" style="left: 10.16%; top: 73.00%; --i: 4"><span class="em-chip-in"><CategoryIcon name="mouse" /></span></span>
-            <span class="em-chip" style="left: 10.16%; top: 27.00%; --i: 5"><span class="em-chip-in"><CategoryIcon name="keyboard" /></span></span>
-            </div>
-            <img class="em-logo" src="/logo.png" alt="" width="552" height="552" decoding="async" />
           </div>
+          <Objeto3D cat="gabinetes-gamer" clase="hero-3d" />
         </div>
 
         <div class="hero-copy" id="hero-copy">
@@ -145,9 +135,7 @@ const bestSellerProducts = [
         <div class="category-grid">
           {categories.map((category) => (
             <a class="category-card" href={category.slug}>
-              <span class="category-icon">
-                <CategoryIcon name={category.icon} />
-              </span>
+              <Objeto3D cat={category.key} modo="hover" pequeno clase="category-foto" />
               <div>
                 <h3>{category.label}</h3>
                 <p>{category.description}</p>

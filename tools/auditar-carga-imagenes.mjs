@@ -4,9 +4,10 @@
 //   · listados de categoría, subcategorías y Black Friday: las 4 primeras tarjetas (primera fila de escritorio) eager, el resto lazy;
 //   · ficha de producto: la foto principal eager + fetchpriority="high";
 //   · Recomendador (ES y EN): las 5 primeras portadas eager, el resto lazy;
-//   · «Más vendidos» de la portada (bajo el pliegue): todo lazy.
+//   · «Más vendidos» de la portada (bajo el pliegue): todo lazy;
+//   · objetos 3D: cada uno tiene su imagen y sus dos videos (≤ 600 KB), y el HTML nunca trae el video (lo pone objeto3d.ts al final).
 // Si cambian las columnas del listado, se ajusta PRIMERA_FILA en ProductCard.astro y el número de aquí.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,6 +26,7 @@ function* paginas(dir) {
 }
 
 let nListados = 0, nFichas = 0, nRecomendadores = 0;
+const objetos = new Set();
 for (const archivo of paginas(DIST)) {
   const ruta = '/' + relative(DIST, archivo).replace(/\\/g, '/').replace(/index\.html$/, '');
   const html = readFileSync(archivo, 'utf8');
@@ -41,6 +43,9 @@ for (const archivo of paginas(DIST)) {
       });
     }
   }
+
+  for (const [, cat] of html.matchAll(/data-obj3d="([\w-]+)"/g)) objetos.add(cat);
+  if (/<video\b/.test(html)) falla(`${ruta}: hay un <video> en el HTML; los objetos 3D se cargan después con objeto3d.ts`);
 
   const ficha = html.match(/<img\b[^>]*class="producto-imagen"[^>]*>/)?.[0];
   if (ficha) {
@@ -62,6 +67,13 @@ for (const archivo of paginas(DIST)) {
 
 console.log(`Listados: ${nListados} · fichas: ${nFichas} · recomendadores: ${nRecomendadores}`);
 if (!nListados || !nFichas || nRecomendadores !== 2) falla('no se encontraron los tipos de página esperados (¿falta compilar?)');
+if (objetos.size !== 12) falla(`objetos 3D: se esperaban 12 categorías y hay ${objetos.size}`);
+for (const cat of objetos) for (const f of [`${cat}.webp`, `${cat}-s.webp`, `${cat}.webm`, `${cat}.mp4`]) {
+  const p = join(DIST, '3d', f);
+  if (!existsSync(p)) falla(`objetos 3D: falta /3d/${f} (python tools/3d/hacer.py ${cat})`);
+  else if (statSync(p).size > 600 * 1024) falla(`objetos 3D: /3d/${f} pesa ${Math.round(statSync(p).size / 1024)} KB (máximo 600)`);
+}
+
 if (errores.length) {
   console.error(`\n${errores.length} problema(s):`);
   for (const e of errores.slice(0, 40)) console.error(' - ' + e);

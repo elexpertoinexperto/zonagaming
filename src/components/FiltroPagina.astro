@@ -7,6 +7,7 @@ import SiteLayout from './SiteLayout.astro';
 import ProductCard from './ProductCard.astro';
 import FiltrosNav from './FiltrosNav.astro';
 import Breadcrumb from './Breadcrumb.astro';
+import Objeto3D from './Objeto3D.astro';
 import CategoriasRelacionadas from './CategoriasRelacionadas.astro';
 import AnalisisSubcategoria from './AnalisisSubcategoria.astro';
 import TextoSEO from './TextoSEO.astro';
@@ -115,6 +116,7 @@ const t = isEn
       <span>{t.stock}</span>
       <a class="meta-link" href={urlCategoria}>← {t.all}</a>
     </div>
+    <Objeto3D cat={catKey} clase="category-3d" />
   </section>
 
   <FiltrosNav catKey={catKey} lang={lang} actual={slug} />

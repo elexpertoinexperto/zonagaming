@@ -220,3 +220,10 @@ Tres capas, todas automáticas en cada commit (hook `pre-commit`, instalado con 
 - `AccesoriosBaratos.astro` + `src/data/accesorios.mjs`. Lo del catálogo por debajo de `TOPE` ($30) sale solo; los accesorios que no están en el catálogo se escriben en el archivo de datos.
 - Accesorio con `asin` = botón directo a su ficha; con `busqueda` = búsqueda en Amazon con la etiqueta. Van sin precio a propósito (no lo sabemos y Amazon solo deja mostrar el de su API).
 - Los clics llevan `data-ubicacion="accesorios-baratos"` en el evento `amazon_click`. Enlazada desde Componentes, el pie, «Mi computadora» y el buscador.
+
+## Objetos 3D (portada, 12 categorías y subcategorías) — 29-dic-2026
+
+- `public/3d/<categoria>`: `.webp` y `-s.webp` (imagen fija), `.webm` (transparente: Chrome, Edge, Firefox, Android) y `.mp4` (fondo negro fundido con CSS: Safari y iPhone). 12 objetos, 6,3 MB en total; cada página baja uno solo.
+- `Objeto3D.astro` pone la imagen; `src/scripts/objeto3d.ts` pone el video cuando la página ya cargó y el objeto se ve. En las tarjetas de la portada se mueve al pasar el cursor. Con «reducir movimiento», ahorro de datos o red lenta queda la imagen.
+- `.obj3d` no puede llevar `transform`, `opacity` ni `filter`: en Safari rompería el fundido.
+- Rehacer uno: `python tools/3d/hacer.py <categoria> --otra-vez` (Blender 4.5; ~2 min). Usa los modelos de `D:/Claude/monckey-programs/herramientas/3d/moldes.py`, sin tocarlos. El navegador guarda los archivos 30 días: si se rehace uno, cambiarle el nombre o avisar que tarda en verse.
