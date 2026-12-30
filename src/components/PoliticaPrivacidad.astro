@@ -31,6 +31,7 @@ const es: Bloque[] = [
     `<strong>Tipografías y portadas de terceros</strong>: tu navegador descarga las fuentes de Google Fonts, las portadas de juegos desde los servidores de Steam y algunas fotos desde las webs de los fabricantes; esos servidores reciben tu dirección IP.`,
     '<strong>Almacenamiento en tu navegador</strong>: el comparador guarda en tu propio dispositivo los productos que marcas; esa lista no se nos envía como cuenta ni como perfil.',
     '<strong>Correo</strong>: si nos escribes, recibimos tu dirección y el contenido del mensaje, y los usamos solo para responderte.',
+    `<strong>YouTube</strong> (Google): algunas fichas muestran un video nuestro. YouTube no se carga hasta que pulsas para verlo; en ese momento recibe tu dirección IP y puede guardar datos en tu navegador. ${enlace(GOOGLE, 'Privacidad de Google')}.`,
     `<strong>Amazon</strong>: al pulsar un enlace de compra entras en Amazon, que usa sus propias cookies. Nosotros recibimos informes de comisiones, no tus datos de compra personales. ${enlace(AMAZON, 'Aviso de privacidad de Amazon')}.`,
   ] },
   { h: 'Para qué los usamos', ul: ['Saber qué contenido es útil y mejorar la web.', 'Detectar errores y proteger el sitio.', 'Atribuir las comisiones de afiliado (lo hace Amazon).', 'Responder a los mensajes que nos envíes.'] },
@@ -65,6 +66,7 @@ const en: Bloque[] = [
     `<strong>Third-party fonts and covers</strong>: your browser downloads fonts from Google Fonts, game covers from Steam servers and some photos from manufacturer websites; those servers receive your IP address.`,
     '<strong>Browser storage</strong>: the comparison tool stores the products you tick on your own device; that list is not sent to us as an account or profile.',
     '<strong>Email</strong>: if you write to us, we receive your address and message and use them only to reply.',
+    `<strong>YouTube</strong> (Google): some product pages in Spanish show one of our videos. YouTube is not loaded until you click to watch; at that point it receives your IP address and may store data in your browser. ${enlace(GOOGLE, 'Google privacy policy')}.`,
     `<strong>Amazon</strong>: when you click a buy link you enter Amazon, which uses its own cookies. We receive commission reports, not your personal purchase data. ${enlace(AMAZON, 'Amazon privacy notice')}.`,
   ] },
   { h: 'How we use it', ul: ['To learn which content is useful and improve the website.', 'To detect errors and protect the site.', 'To attribute affiliate commissions (done by Amazon).', 'To answer the messages you send us.'] },
@@ -83,8 +85,8 @@ const en: Bloque[] = [
 
 const bloques = isEn ? en : es;
 const t = isEn
-  ? { h1: 'Privacy policy and affiliate disclosure', fecha: 'Last updated: December 13, 2026' }
-  : { h1: 'Política de privacidad y aviso de afiliados', fecha: 'Última actualización: 13 de diciembre de 2026' };
+  ? { h1: 'Privacy policy and affiliate disclosure', fecha: 'Last updated: December 29, 2026' }
+  : { h1: 'Política de privacidad y aviso de afiliados', fecha: 'Última actualización: 29 de diciembre de 2026' };
 ---
 
 <section class="legal">

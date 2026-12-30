@@ -227,3 +227,14 @@ Tres capas, todas automáticas en cada commit (hook `pre-commit`, instalado con 
 - `Objeto3D.astro` pone la imagen; `src/scripts/objeto3d.ts` pone el video cuando la página ya cargó y el objeto se ve. En las tarjetas de la portada se mueve al pasar el cursor. Con «reducir movimiento», ahorro de datos o red lenta queda la imagen.
 - `.obj3d` no puede llevar `transform`, `opacity` ni `filter`: en Safari rompería el fundido.
 - Rehacer uno: `python tools/3d/hacer.py <categoria> --otra-vez` (Blender 4.5; ~2 min). Usa los modelos de `D:/Claude/monckey-programs/herramientas/3d/moldes.py`, sin tocarlos. El navegador guarda los archivos 30 días: si se rehace uno, cambiarle el nombre o avisar que tarda en verse.
+- Portada: el objeto va cambiando (PC, gráfica, procesador…) cada ~5 s con un saltito. Orden en `ORDEN_3D` (`Objeto3D.astro`), ritmo en `TURNO` (`objeto3d.ts`). Fuera de pantalla no avanza.
+
+## Productos sin foto: imagen ilustrativa — 29-dic-2026
+- Los productos sin foto enseñan el objeto 3D de su categoría con el aviso «Imagen ilustrativa · Foto real en Amazon» (`public/placeholder-<categoria>-<idioma>.svg`). Se generan con `node tools/generar-placeholders.mjs`.
+- El nombre sigue empezando por `placeholder`: así no se usa en Google, en redes ni en los Shorts como si fuera la foto del producto. No quitar el aviso.
+- Los SSD SATA de 2,5" tienen su propio dibujo (`ssd-sata`): enseñar un NVMe sería engañar.
+
+## Videos en las fichas (`VideoProducto.astro`) — 29-dic-2026
+- `node tools/actualizar-videos.mjs` liga cada producto con su Short publicado y escribe `src/data/videos.json` + `public/videos/`. Correrlo cuando haya Shorts nuevos (necesita `D:/Claude/monckey-programs`, que solo lee).
+- Se dejan fuera los Shorts con el aviso de cookies encima (13 al 29-dic-2026) y los de productos cuyos datos cambiaron después de grabar.
+- Solo en español (los videos están narrados en español). YouTube no se carga hasta que la persona pulsa: está dicho en la política de privacidad.

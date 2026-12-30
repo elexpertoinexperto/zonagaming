@@ -3,10 +3,13 @@
 // Al cargar solo se baja la imagen fija; el video lo pone src/scripts/objeto3d.ts cuando la página ya cargó y el objeto se ve.
 //   modo "auto"  → se mueve solo mientras está en pantalla (cabeceras)
 //   modo "hover" → se mueve al pasar el cursor por su tarjeta
-interface Props { cat: string; modo?: 'auto' | 'hover'; pequeno?: boolean; clase?: string }
-const { cat, modo = 'auto', pequeno = false, clase = '' } = Astro.props;
+//   ciclo → tras un rato pasa al siguiente objeto de la lista, y así sin parar (portada). `cat` es el primero.
+// Orden en que desfilan en la portada: primero el PC, luego lo de dentro y al final los periféricos
+export const ORDEN_3D = ['gabinetes-gamer', 'tarjetas-graficas', 'procesadores', 'memoria-ram', 'refrigeracion-liquida', 'ssd', 'fuentes-de-poder', 'refrigeracion-normal', 'monitores', 'teclados', 'mouse', 'audifonos'];
+interface Props { cat: string; modo?: 'auto' | 'hover'; pequeno?: boolean; clase?: string; ciclo?: string[] }
+const { cat, modo = 'auto', pequeno = false, clase = '', ciclo } = Astro.props;
 const lado = pequeno ? 280 : 640;
 ---
-<span class:list={['obj3d', clase]} data-obj3d={cat} data-modo={modo} aria-hidden="true">
+<span class:list={['obj3d', clase]} data-obj3d={cat} data-modo={modo} data-ciclo={ciclo?.join(' ')} aria-hidden="true">
   <img src={`/3d/${cat}${pequeno ? '-s' : ''}.webp`} alt="" width={lado} height={lado} loading={pequeno ? 'lazy' : 'eager'} decoding="async" />
 </span>

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
-// imagen "no disponible" de su categoría e idioma (ver tools/generar-placeholders.mjs)
+// imagen ilustrativa de su categoría e idioma; después corre «node tools/generar-placeholders.mjs» (separa los SSD SATA de los NVMe)
 const placeholderDe = (cat, i) => `/placeholder-${cat}-${i === 0 ? 'es' : 'en'}.svg`;
 const rutas = ['src/data/productos.json', 'src/data/productos-en.json'].map((f) => path.join(root, f));
 const datos = rutas.map((f) => JSON.parse(fs.readFileSync(f, 'utf8')));

@@ -1,6 +1,8 @@
 ---
 import { altProducto, claveDeRuta } from '../lib/alt-texto.mjs';
 import productos from '../data/productos.json';
+import videos from '../data/videos.json';
+import VideoProducto from './VideoProducto.astro';
 import { textoPrecio } from '../lib/amazon/textos.mjs';
 
 interface Props {
@@ -21,6 +23,7 @@ const tPrice = isEn ? 'Price' : 'Precio';
 // Hora, rebaja y disponibilidad del precio de Amazon (src/lib/amazon); sin precio del día, el aviso de siempre
 const idFicha = parseInt(Astro.url.pathname.split('/').filter(Boolean).pop()?.split('-').pop() ?? '', 10);
 const tp = textoPrecio((productos as any)[claveDeRuta(Astro.url.pathname) ?? '']?.find((p: any) => p.id === idFicha), lang);
+const video = isEn ? undefined : (videos as any)[`${claveDeRuta(Astro.url.pathname)}/${idFicha}`];
 const tAmazon = isEn ? 'View on Amazon' : 'Ver en Amazon';
 // Aviso junto al botón: Amazon pide identificar los enlaces de afiliado de forma clara
 const tAfiliado = isEn ? 'Affiliate link: we earn a commission if you buy, at no extra cost to you.' : 'Enlace de afiliado: ganamos una comisión si compras, sin costo extra para ti.';
@@ -31,7 +34,7 @@ const altImagen = altProducto(claveDeRuta(Astro.url.pathname), nombre, lang);
 
 <div class="producto-detalle">
   <div class="producto-contenedor">
-    <div class="producto-imagenes">
+    <div class:list={['producto-imagenes', { ilustrativa: imagenPath.includes('placeholder') }]}>
       <img src={imagenPath} alt={altImagen} class="producto-imagen" loading="eager" fetchpriority="high" decoding="async" />
     </div>
 
@@ -55,6 +58,8 @@ const altImagen = altProducto(claveDeRuta(Astro.url.pathname), nombre, lang);
         </a>
         <small class="afiliado-nota">{tAfiliado}</small>
       </div>
+
+      {video && <VideoProducto video={video} nombre={nombre} enlaceAmazon={enlaceAmazon} />}
 
       <div class="especificaciones">
         <h2>{tSpecs}</h2>
@@ -103,6 +108,18 @@ const altImagen = altProducto(claveDeRuta(Astro.url.pathname), nombre, lang);
     object-fit: contain;
     padding: 28px;
     mix-blend-mode: multiply;
+  }
+
+  /* Sin foto del producto: imagen ilustrativa (oscura y a sangre, no sobre el recuadro claro de las fotos) */
+  .producto-imagenes.ilustrativa {
+    aspect-ratio: 8 / 5;
+    background: #05070b;
+    border: 1px solid var(--line);
+  }
+
+  .ilustrativa .producto-imagen {
+    padding: 0;
+    mix-blend-mode: normal;
   }
 
   .brand-tag {
@@ -232,10 +249,8 @@ const altImagen = altProducto(claveDeRuta(Astro.url.pathname), nombre, lang);
       grid-template-columns: 1fr;
       gap: 24px;
     }
-    .producto-imagenes {
-      position: static;
-      aspect-ratio: 4 / 3;
-    }
+    .producto-imagenes { position: static; }
+    .producto-imagenes:not(.ilustrativa) { aspect-ratio: 4 / 3; }
     .compra { padding: 16px; }
     .precio { font-size: 1.8rem; }
     .btn-amazon { width: 100%; justify-content: center; }

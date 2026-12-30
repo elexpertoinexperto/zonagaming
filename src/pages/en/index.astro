@@ -3,7 +3,7 @@ import Gtm from '../../components/Gtm.astro';
 import '../../styles.css';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import Objeto3D from '../../components/Objeto3D.astro';
+import Objeto3D, { ORDEN_3D } from '../../components/Objeto3D.astro';
 import BestSellers from '../../components/BestSellers.astro';
 import Comparador from '../../components/Comparador.astro';
 import HexVault from '../../components/HexVault.astro';
@@ -109,7 +109,7 @@ const bestSellerProducts = [
               <circle cx="200" cy="200" r="150" stroke="url(#em-sweep)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="250 693" />
             </svg>
           </div>
-          <Objeto3D cat="gabinetes-gamer" clase="hero-3d" />
+          <Objeto3D cat="gabinetes-gamer" clase="hero-3d" ciclo={ORDEN_3D} />
         </div>
 
         <div class="hero-copy" id="hero-copy">

@@ -74,6 +74,20 @@ for (const cat of objetos) for (const f of [`${cat}.webp`, `${cat}-s.webp`, `${c
   else if (statSync(p).size > 600 * 1024) falla(`objetos 3D: /3d/${f} pesa ${Math.round(statSync(p).size / 1024)} KB (máximo 600)`);
 }
 
+// Videos de las fichas: cada uno con su producto y su portada, y YouTube nunca en el HTML (solo se carga al pulsar)
+const videos = JSON.parse(readFileSync(join(DIST, '../src/data/videos.json'), 'utf8'));
+const catalogo = JSON.parse(readFileSync(join(DIST, '../src/data/productos.json'), 'utf8'));
+for (const [clave, v] of Object.entries(videos)) {
+  const [cat, id] = clave.split('/');
+  const p = catalogo[cat]?.find((x) => x.id === Number(id));
+  if (!p) { falla(`videos.json: ${clave} no está en el catálogo (node tools/actualizar-videos.mjs)`); continue; }
+  const html = readFileSync(join(DIST, cat, `${p.slug}-${p.id}`, 'index.html'), 'utf8');
+  if (!html.includes(`data-video="${v.yt}"`)) falla(`${clave}: la ficha no enseña su video`);
+  if (/<iframe[^>]*youtube/.test(html)) falla(`${clave}: YouTube no puede ir en el HTML`);
+  if (!existsSync(join(DIST, 'videos', `${v.yt}.webp`))) falla(`${clave}: falta la portada /videos/${v.yt}.webp`);
+}
+console.log(`Fichas con video: ${Object.keys(videos).length}`);
+
 if (errores.length) {
   console.error(`\n${errores.length} problema(s):`);
   for (const e of errores.slice(0, 40)) console.error(' - ' + e);

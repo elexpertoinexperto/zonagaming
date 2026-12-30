@@ -1,0 +1,143 @@
+---
+// Short propio del producto (src/data/videos.json, ver tools/actualizar-videos.mjs), al lado del botón de Amazon.
+// Solo en español: los videos están narrados en español. YouTube no se carga hasta que la persona pulsa; sin JavaScript es un enlace normal.
+interface Props { video: { yt: string; fecha: string; segundos: number }; nombre: string; enlaceAmazon: string }
+const { video, nombre, enlaceAmazon } = Astro.props;
+const fecha = new Date(`${video.fecha}T12:00:00Z`).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<a class="video-ficha" href={`https://www.youtube.com/shorts/${video.yt}`} target="_blank" rel="noopener" data-video={video.yt}>
+  <span class="video-portada">
+    <img src={`/videos/${video.yt}.webp`} alt="" width="180" height="320" loading="lazy" decoding="async" />
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+  </span>
+  <span class="video-texto">
+    <strong>Míralo en video{video.segundos > 0 && ` · ${video.segundos} s`}</strong>
+    <small>Video de Monckey Gamer del {fecha}. El precio puede haber cambiado desde entonces.</small>
+  </span>
+</a>
+
+<dialog class="video-dialogo" aria-label={`Video: ${nombre}`}>
+  <button type="button" class="video-cerrar" aria-label="Cerrar el video">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+  <div class="video-marco"></div>
+  <a href={enlaceAmazon} target="_blank" rel="sponsored noopener noreferrer" class="btn-amazon" data-producto={nombre} data-ubicacion="video">Ver en Amazon</a>
+  <small>Enlace de afiliado: ganamos una comisión si compras, sin costo extra para ti.</small>
+</dialog>
+
+<script>
+  const enlace = document.querySelector<HTMLAnchorElement>('.video-ficha');
+  const dialogo = document.querySelector<HTMLDialogElement>('.video-dialogo');
+  const marco = dialogo?.querySelector<HTMLElement>('.video-marco');
+  if (enlace && dialogo?.showModal && marco) {
+    enlace.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // abrir en otra pestaña sigue funcionando
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${enlace.dataset.video}?autoplay=1&playsinline=1&rel=0`;
+      f.title = dialogo.getAttribute('aria-label') ?? '';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube exige saber desde qué web se inserta
+      marco.replaceChildren(f);
+      dialogo.showModal();
+      (window as any).dataLayer?.push({ event: 'video_producto', video_id: enlace.dataset.video });
+    });
+    dialogo.addEventListener('close', () => marco.replaceChildren()); // quitar el iframe para el sonido
+    dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
+    dialogo.querySelector('.video-cerrar')?.addEventListener('click', () => dialogo.close());
+  }
+</script>
+
+<style>
+  .video-ficha {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: -20px 0 36px;
+    padding: 12px 18px 12px 12px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+
+  .video-ficha:hover,
+  .video-ficha:focus-visible { border-color: var(--accent); }
+
+  .video-portada {
+    position: relative;
+    flex: none;
+    width: 72px;
+    height: 128px;
+    border-radius: var(--r-sm);
+    overflow: hidden;
+  }
+
+  .video-portada img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .video-portada svg {
+    position: absolute;
+    inset: calc(50% - 19px) auto auto calc(50% - 19px);
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+    border-radius: 50%;
+    background: rgba(5, 7, 11, 0.78);
+    color: var(--accent);
+    transition: transform 0.2s var(--ease);
+  }
+
+  .video-ficha:hover svg { transform: scale(1.12); }
+
+  .video-texto { display: grid; gap: 6px; }
+  .video-texto strong { font-size: 1.05rem; font-weight: 600; }
+  .video-texto small { color: var(--text-dim); font-size: 0.82rem; line-height: 1.5; }
+
+  .video-dialogo {
+    --alto: min(calc(100dvh - 170px), 720px);
+    width: min(calc(var(--alto) * 9 / 16), calc(100vw - 32px));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    overflow: visible;
+  }
+
+  .video-dialogo::backdrop { background: rgba(3, 5, 9, 0.88); }
+
+  .video-marco { aspect-ratio: 9 / 16; border-radius: var(--r-lg); overflow: hidden; background: #000; }
+  .video-marco :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+
+  .video-cerrar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 6px auto;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .video-dialogo .btn-amazon {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 13px 20px;
+    border-radius: var(--r-md);
+    background: var(--amazon);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .video-dialogo > small { display: block; margin-top: 6px; text-align: center; font-size: 0.76rem; color: var(--text-muted); }
+</style>

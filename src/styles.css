@@ -689,6 +689,9 @@ header {
   transition: transform 0.5s var(--ease);
 }
 
+/* Imagen ilustrativa (producto sin foto): a sangre, para que se lea su aviso */
+.product-card-image img[src*='placeholder'] { padding: 0; background: #070d16; }
+
 .product-card:hover .product-card-image img {
   transform: scale(1.04);
 }

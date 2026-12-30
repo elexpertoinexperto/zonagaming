@@ -19,6 +19,17 @@ cambia('5 + vel * (NF + 1) / FPS)', '5 + round(vel * NF / FPS) * (NF + 1) / NF)'
 cambia('((0, 0), (NF + 1, 9))', '((0, 0), (NF + 1, 2 * math.pi * (NF + 1) / NF))')    # la onda de la pantalla también
 cambia("'PROCESADOR'", "'MONCKEY GAMER'")                                             # sirve igual en español y en inglés
 cambia('os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))', repr(os.path.dirname(os.path.dirname(os.path.dirname(MOLDES_PY)))))
+# Disco SATA de 2,5": no está en moldes.py (allí el SSD es un NVMe) y en el catálogo hay de los dos
+cambia('root = vacio(None); mol', '''def sata(R):
+    rgb = luzmat((.10, 0, 0), .9, 7); caja(R, (-5, 5), (-.38, .38), (-3.5, 3.5), GRAF, .16, seg=4); caja(R, (-4.55, 4.55), (-.40, -.36), (-3.05, 3.05), CHIP, .06)
+    caja(R, (-4.55, 4.55), (-.42, -.39), (-3.05, -2.8), rgb); texto(R, 'SSD', (0, -.42, .55), 2.7, BLANCO, 'Rubik-Black.ttf'); texto(R, 'SATA 2.5"', (0, -.42, -1.45), .85, ALU, 'Rubik-Bold.ttf')
+    caja(R, (4.6, 5.04), (-.18, .2), (-2.9, .9), NEGRO)
+    for i in range(20): caja(R, (4.9, 5.08), (-.06, .06), (-2.8 + i * .18, -2.7 + i * .18), ORO) if i != 13 else None
+    for x in (-4.7, 4.7):
+        for z in (-3.25, 3.25): cil(R, (x, -.39, z), .1, .06, ALU)
+    return 10.4, (24, -14, -22), (0, 0, 0)
+MOLDES['ssd-sata'] = sata
+root = vacio(None); mol''')
 corte = '# ------------------------------------------------------------ estudio'
 if src.count(corte) != 1: raise SystemExit('moldes.py cambió: falta la marca «estudio»')
 exec(compile(src.split(corte)[0], MOLDES_PY, 'exec'))
