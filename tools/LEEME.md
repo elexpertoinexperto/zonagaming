@@ -194,7 +194,7 @@ Tres capas, todas automáticas en cada commit (hook `pre-commit`, instalado con 
 - La página (`ComparePage.astro`) pinta la tabla en el navegador con `/datos/comparar-<categoria>-<idioma>.json` (`src/pages/datos/[archivo].json.ts`, generado en el build):
   precio y fecha, rendimiento y gama (gráficas/procesadores) y todas las especificaciones; «ver solo las diferencias»; quitar o añadir productos.
 - Es una sola página por idioma: va en `noindex, follow` y fuera del sitemap (excepción en `probar-sitemaps.mjs`). Sin enlaces de Amazon: solo «Detalles».
-- El comparador antiguo de dos huecos (`Comparador.astro`) ya solo está en la portada; salió de las 24 categorías (≈160 KB menos por página).
+- `ElegirComparar.astro` (portada y /comparar/, 29-dic-2026): se elige en cuadrícula, primero la categoría con su objeto 3D y luego los productos con foto; usa la misma bandeja y los mismos datos. Sustituye al comparador de dos listas desplegables (`Comparador.astro`), que se borró: la portada pesa ~170 KB menos.
 - El nombre del producto en las tarjetas es un enlace a la ficha (h2 > a). Filtro de gráficas «Fabricante del chipset»: NVIDIA, AMD e Intel (Intel con `min: 2`).
 
 ## Precios de Amazon del día (Creators API) — 26-dic-2026

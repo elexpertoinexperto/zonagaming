@@ -1,0 +1,129 @@
+---
+// Elegir qué comparar, en cuadrícula: primero las 12 categorías (objeto 3D) y, al pulsar una, sus productos con foto y precio.
+// Va en la portada y en /comparar/. Cada producto es una casilla .cmp-input, así que la bandeja de abajo y la selección guardada son las de
+// siempre (src/scripts/comparar.ts, que pinta los productos con /datos/comparar-<categoria>-<idioma>.json). Sin JavaScript, cada categoría es un enlace.
+import Objeto3D from './Objeto3D.astro';
+import { NOMBRES } from '../lib/filtros.mjs';
+import { SLUG_EN } from '../i18n/en';
+
+const { lang = 'es' } = Astro.props as { lang?: 'es' | 'en' };
+const isEn = lang === 'en';
+const ORDEN = ['tarjetas-graficas', 'procesadores', 'memoria-ram', 'ssd', 'fuentes-de-poder', 'gabinetes-gamer', 'refrigeracion-liquida', 'refrigeracion-normal', 'monitores', 'teclados', 'mouse', 'audifonos'];
+const categorias = ORDEN.map((c) => ({ key: c, href: isEn ? `/en/${SLUG_EN[c]}/` : `/${c}/`, nombre: (NOMBRES as any)[c][isEn ? 'enTit' : 'esTit'] }));
+const t = isEn
+  ? { cambiar: 'Change category', ayuda: 'Pick 2 to 4 products.', verTodos: 'Show all', agotado: 'Not available right now', nota: '*Check the price for your location.', error: 'The products could not be loaded. Please try again.', cargando: 'Loading…' }
+  : { cambiar: 'Cambiar categoría', ayuda: 'Elige de 2 a 4 productos.', verTodos: 'Ver todos', agotado: 'No disponible ahora', nota: '*Verifica el precio según tu ubicación.', error: 'No se pudieron cargar los productos. Inténtalo de nuevo.', cargando: 'Cargando…' };
+---
+
+<div class="elige" data-elige data-t={JSON.stringify(t)}>
+  <ul class="elige-cats">
+    {categorias.map((c) => (
+      <li>
+        <a href={c.href} data-cat={c.key}>
+          <Objeto3D cat={c.key} modo="hover" pequeno clase="elige-3d" />
+          <span>{c.nombre}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="elige-prods" hidden>
+    <div class="elige-cabeza">
+      <h3 tabindex="-1"></h3>
+      <p>{t.ayuda}</p>
+      <button type="button" class="elige-volver">← {t.cambiar}</button>
+    </div>
+    <div class="elige-grid"></div>
+    <button type="button" class="elige-mas" hidden></button>
+    <p class="elige-nota">{t.nota}</p>
+  </div>
+  <p class="elige-estado" aria-live="polite"></p>
+</div>
+
+<style is:global>
+  .elige { scroll-margin-top: 96px; }
+  .elige [hidden] { display: none; }
+  .elige-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .elige-cats a {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 6px;
+    height: 100%;
+    padding: 12px 10px 16px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+  }
+  .elige-cats a:hover, .elige-cats a:focus-visible { border-color: var(--accent-line); background: var(--accent-soft); }
+  .elige-3d { position: relative; width: min(100%, 136px); aspect-ratio: 1; }
+
+  .elige-cabeza { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 16px; }
+  .elige-cabeza h3 { margin: 0; font-size: 1.25rem; outline: none; }
+  .elige-cabeza p { margin: 0; color: var(--text-muted); }
+  .elige-volver { margin-left: auto; padding: 8px 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 0.92rem; cursor: pointer; }
+  .elige-volver:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .elige-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .elige-prod {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 8px 14px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .elige-prod:hover { border-color: var(--line-strong); }
+  .elige-prod:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+  .elige-prod:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .elige-prod:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
+  .elige-prod input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .elige-foto { display: block; height: 142px; margin-bottom: 12px; border-radius: var(--r-md); overflow: hidden; background: #f5f5f5; }
+  .elige-foto img { display: block; width: 100%; height: 100%; padding: 12px; object-fit: contain; mix-blend-mode: multiply; }
+  .elige-foto.ilustrativa { background: #070d16; }
+  .elige-foto.ilustrativa img { padding: 0; mix-blend-mode: normal; }
+  .elige-nombre { padding: 0 6px; margin-bottom: 8px; color: var(--text); font-size: 0.88rem; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .elige-precio { margin-top: auto; padding: 0 6px; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .elige-precio.agotado { color: var(--text-dim); font-size: 0.82rem; font-weight: 500; }
+  .elige-marca {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(11, 17, 24, 0.55);
+    background: rgba(255, 255, 255, 0.85);
+    color: transparent;
+  }
+  .elige-prod:has(input:checked) .elige-marca { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .elige-mas { display: block; margin: 18px auto 0; padding: 12px 26px; border-radius: var(--r-md); border: 1px solid var(--accent-line); background: transparent; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .elige-mas:hover { background: var(--accent-soft); }
+  .elige-nota { margin: 14px 0 0; color: var(--text-dim); font-size: 0.8rem; }
+  .elige-estado { margin: 12px 0 0; color: var(--text-muted); }
+  .elige-estado:empty { display: none; }
+
+  @media (max-width: 1000px) {
+    .elige-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .elige-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .elige-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .elige-cats a { padding: 8px 6px 12px; font-size: 0.8rem; }
+    .elige-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .elige-foto { height: 118px; }
+    .elige-nombre { font-size: 0.82rem; }
+    .elige-volver { margin-left: 0; flex-basis: 100%; text-align: left; }
+  }
+</style>

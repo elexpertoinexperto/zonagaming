@@ -383,20 +383,6 @@ export const UI_EN = {
     viewOnAmazon: 'View on Amazon',
     topSellers: 'Selection',
   },
-  comparador: {
-    eyebrow: 'Tool',
-    title: 'Product comparator',
-    category: 'Category',
-    chooseCategory: '— Choose a category —',
-    productA: 'Product A',
-    productB: 'Product B',
-    chooseProduct: '— Choose a product —',
-    selectProduct: 'Select a product',
-    comparison: 'Comparison',
-    sideBySide: 'Specs side by side',
-    specification: 'Specification',
-    bestPrice: 'Best price',
-  },
 };
 
 export const BLOG_EN = {

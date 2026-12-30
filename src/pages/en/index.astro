@@ -5,7 +5,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Objeto3D, { ORDEN_3D } from '../../components/Objeto3D.astro';
 import BestSellers from '../../components/BestSellers.astro';
-import Comparador from '../../components/Comparador.astro';
+import ElegirComparar from '../../components/ElegirComparar.astro';
 import HexVault from '../../components/HexVault.astro';
 import productos from '../../data/productos-en.json';
 
@@ -152,7 +152,15 @@ const bestSellerProducts = [
         products={bestSellerProducts}
       />
 
-      <Comparador lang="en" />
+      <section class="products" id="comparador">
+        <div class="section-title section-title-stacked">
+          <div>
+            <h2>Product comparator</h2>
+            <p>Choose a category and tick the products you want to see side by side.</p>
+          </div>
+        </div>
+        <ElegirComparar lang="en" />
+      </section>
 
       <HexVault lang="en" />
 

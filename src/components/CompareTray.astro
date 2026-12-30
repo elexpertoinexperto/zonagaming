@@ -66,6 +66,7 @@ const t = isEn
     background: rgba(255, 255, 255, 0.04);
   }
   .cmp-slot img { width: 42px; height: 42px; object-fit: contain; border-radius: 8px; background: #fff; flex: none; }
+  .cmp-slot img[src*='placeholder'] { object-fit: cover; object-position: top; }
   .cmp-slot span { font-size: 0.8rem; line-height: 1.25; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .cmp-vacio { border-style: dashed; border-color: var(--line); background: none; justify-content: center; padding: 6px; }
   .cmp-vacio span { color: var(--text-dim); }
